@@ -1,0 +1,308 @@
+[
+  {
+    "id": "gluszec",
+    "nazwa": "Głuszec",
+    "kategoria": "VU",
+    "siedlisko": "Rozległe, spokojne kompleksy leśne.",
+    "zagrozenia": [
+      "Utrata i fragmentacja odpowiednich siedlisk leśnych.",
+      "Płoszenie ptaków w okresie toków i lęgów."
+    ],
+    "dzialania": [
+      "Chronić duże, połączone kompleksy leśne i ich naturalną strukturę.",
+      "Ograniczać hałas i ruch turystyczny w miejscach ważnych dla rozrodu."
+    ],
+    "regionPogody": "Beskidy (punkt orientacyjny)",
+    "latitude": 49.55,
+    "longitude": 19.25
+  },
+  {
+    "id": "kraska",
+    "nazwa": "Kraska",
+    "kategoria": "CR",
+    "siedlisko": "Otwarty krajobraz rolniczy z pastwiskami i starymi drzewami.",
+    "zagrozenia": [
+      "Ubywanie dziuplastych drzew i miejsc lęgowych.",
+      "Zmiany w krajobrazie rolniczym ograniczające dostępność owadów."
+    ],
+    "dzialania": [
+      "Zachowywać stare drzewa, zadrzewienia śródpolne i ekstensywne łąki.",
+      "Budki lęgowe stosować jako element działań prowadzonych z monitoringiem."
+    ],
+    "regionPogody": "Mazowsze (punkt orientacyjny)",
+    "latitude": 52.25,
+    "longitude": 20.5
+  },
+  {
+    "id": "sokol-wedrowny",
+    "nazwa": "Sokół wędrowny",
+    "kategoria": "VU",
+    "siedlisko": "Miejsca lęgowe na skałach, w lasach i w środowisku miejskim.",
+    "zagrozenia": [
+      "Niepokojenie ptaków przy gniazdach.",
+      "Utrata lub zakłócanie miejsc lęgowych."
+    ],
+    "dzialania": [
+      "Przestrzegać okresowych zakazów wstępu w pobliżu gniazd.",
+      "Wspierać monitoring i ochronę znanych stanowisk lęgowych."
+    ],
+    "regionPogody": "Polska centralna (punkt orientacyjny)",
+    "latitude": 52.23,
+    "longitude": 21.01
+  },
+  {
+    "id": "waz-eskulapa",
+    "nazwa": "Wąż Eskulapa",
+    "kategoria": "CR",
+    "siedlisko": "Ciepłe, zróżnicowane siedliska leśne i ich nasłonecznione obrzeża.",
+    "zagrozenia": [
+      "Utrata i zarastanie odpowiednich, nasłonecznionych siedlisk.",
+      "Śmiertelność na drogach i przypadkowe zabijanie."
+    ],
+    "dzialania": [
+      "Chronić mozaikę siedlisk i bezpieczne miejsca do wygrzewania.",
+      "Nie łapać ani nie przenosić napotkanych węży; zgłaszać obserwacje specjalistom."
+    ],
+    "regionPogody": "Bieszczady (punkt orientacyjny)",
+    "latitude": 49.2,
+    "longitude": 22.35
+  },
+  {
+    "id": "cietrzew",
+    "nazwa": "Cietrzew",
+    "kategoria": "EN",
+    "siedlisko": "Otwarte i półotwarte tereny, w tym wrzosowiska i torfowiska.",
+    "zagrozenia": [
+      "Zanikanie otwartych siedlisk wskutek zmian użytkowania i zarastania.",
+      "Niepokojenie ptaków w miejscach tokowisk i lęgów."
+    ],
+    "dzialania": [
+      "Chronić torfowiska i utrzymywać odpowiednie otwarte siedliska.",
+      "Ograniczać wstęp i aktywności płoszące w okresach wrażliwych."
+    ],
+    "regionPogody": "Dolina Biebrzy (punkt orientacyjny)",
+    "latitude": 53.48,
+    "longitude": 22.73
+  },
+  {
+    "id": "zbik",
+    "nazwa": "Żbik",
+    "kategoria": "EN",
+    "siedlisko": "Duże kompleksy leśne, szczególnie w południowej Polsce.",
+    "zagrozenia": [
+      "Fragmentacja lasów i utrudnione przemieszczanie się między siedliskami.",
+      "Krzyżowanie z kotami domowymi oraz śmiertelność na drogach."
+    ],
+    "dzialania": [
+      "Zachowywać ciągłość lasów i bezpieczne korytarze ekologiczne.",
+      "Ograniczać wałęsanie się kotów domowych w pobliżu cennych siedlisk."
+    ],
+    "regionPogody": "Karpaty (punkt orientacyjny)",
+    "latitude": 49.45,
+    "longitude": 20.03
+  },
+  {
+    "id": "zubr",
+    "nazwa": "Żubr",
+    "kategoria": "EN",
+    "siedlisko": "Duże kompleksy leśne i sąsiadujące z nimi łąki.",
+    "zagrozenia": [
+      "Izolowanie części populacji i ograniczona wymiana osobników.",
+      "Konflikty związane z obecnością żubrów w pobliżu ludzi i upraw."
+    ],
+    "dzialania": [
+      "Chronić połączenia między siedliskami oraz prowadzić monitoring populacji.",
+      "Zachowywać bezpieczny dystans i nie dokarmiać dzikich żubrów."
+    ],
+    "regionPogody": "Puszcza Białowieska (punkt orientacyjny)",
+    "latitude": 52.7,
+    "longitude": 23.87
+  },
+  {
+    "id": "zolw-blotny",
+    "nazwa": "Żółw błotny",
+    "kategoria": "EN",
+    "siedlisko": "Płytkie zbiorniki, mokradła i sąsiadujące z nimi miejsca lęgowe.",
+    "zagrozenia": [
+      "Osuszanie i przekształcanie terenów podmokłych.",
+      "Utrata miejsc składania jaj oraz śmiertelność podczas przemieszczania się."
+    ],
+    "dzialania": [
+      "Chronić mokradła i naturalne połączenia między zbiornikami.",
+      "Nie zabierać napotkanych żółwi z ich środowiska; zgłaszać zagrożone osobniki odpowiednim służbom."
+    ],
+    "regionPogody": "Polesie (punkt orientacyjny)",
+    "latitude": 51.42,
+    "longitude": 23.0
+  },
+  {
+    "id": "gniewosz-plamisty",
+    "nazwa": "Gniewosz plamisty",
+    "kategoria": "VU",
+    "siedlisko": "Nasłonecznione, zróżnicowane tereny z kryjówkami.",
+    "zagrozenia": [
+      "Zarastanie i przekształcanie ciepłych, otwartych siedlisk.",
+      "Śmiertelność na drogach i zabijanie wskutek pomylenia z żmiją."
+    ],
+    "dzialania": [
+      "Zachowywać mozaikę nasłonecznionych polan, skrajów i kryjówek.",
+      "Nie zabijać ani nie przenosić węży; zachować ostrożność przy pracach terenowych."
+    ],
+    "regionPogody": "Wyżyny południowej Polski (punkt orientacyjny)",
+    "latitude": 50.5,
+    "longitude": 19.5
+  },
+  {
+    "id": "wodniczka",
+    "nazwa": "Wodniczka",
+    "kategoria": "VU",
+    "siedlisko": "Rozległe, otwarte mokradła i torfowiska.",
+    "zagrozenia": [
+      "Osuszanie mokradeł i zmiany w ich naturalnym uwodnieniu.",
+      "Zarastanie otwartych siedlisk lub niewłaściwy termin koszenia."
+    ],
+    "dzialania": [
+      "Chronić naturalny poziom wody i otwarty charakter torfowisk.",
+      "Prowadzić prace na mokradłach w terminach ustalonych z przyrodnikami."
+    ],
+    "regionPogody": "Dolina Biebrzy (punkt orientacyjny)",
+    "latitude": 53.48,
+    "longitude": 22.73
+  },
+  {
+    "id": "piekielnica",
+    "nazwa": "Piekielnica",
+    "kategoria": "VU",
+    "siedlisko": "Czyste, płynące wody o naturalnym charakterze.",
+    "zagrozenia": [
+      "Pogarszanie jakości wody i zanieczyszczenia.",
+      "Przekształcanie koryt rzek i utrudnianie migracji ryb."
+    ],
+    "dzialania": [
+      "Chronić jakość wody, naturalne brzegi i ciągłość rzek.",
+      "Ograniczać prace regulacyjne i zanieczyszczenia w ciekach."
+    ],
+    "regionPogody": "Południowa Polska (punkt orientacyjny)",
+    "latitude": 50.06,
+    "longitude": 19.94
+  },
+  {
+    "id": "rys",
+    "nazwa": "Ryś",
+    "kategoria": "NT",
+    "siedlisko": "Rozległe lasy połączone korytarzami ekologicznymi.",
+    "zagrozenia": [
+      "Fragmentacja siedlisk i ruchliwe drogi przecinające korytarze.",
+      "Niepokojenie zwierząt i konflikty związane z działalnością człowieka."
+    ],
+    "dzialania": [
+      "Utrzymywać połączenia między dużymi kompleksami leśnymi.",
+      "Ograniczać płoszenie i wspierać bezpieczne przejścia dla zwierząt."
+    ],
+    "regionPogody": "Karpaty (punkt orientacyjny)",
+    "latitude": 49.45,
+    "longitude": 20.03
+  },
+  {
+    "id": "wilk",
+    "nazwa": "Wilk",
+    "kategoria": "NT",
+    "siedlisko": "Duże, połączone kompleksy leśne i obszary o małej presji człowieka.",
+    "zagrozenia": [
+      "Fragmentacja siedlisk, wypadki drogowe i nielegalne zabijanie.",
+      "Konflikty z hodowlą zwierząt."
+    ],
+    "dzialania": [
+      "Chronić korytarze ekologiczne i stosować zabezpieczenia stad hodowlanych.",
+      "Nie dokarmiać wilków ani nie próbować się do nich zbliżać."
+    ],
+    "regionPogody": "Puszcza Białowieska (punkt orientacyjny)",
+    "latitude": 52.7,
+    "longitude": 23.87
+  },
+  {
+    "id": "niedzwiedz-brunatny",
+    "nazwa": "Niedźwiedź brunatny",
+    "kategoria": "NT",
+    "siedlisko": "Rozległe, spokojne lasy górskie.",
+    "zagrozenia": [
+      "Niepokojenie w ostojach i fragmentacja siedlisk.",
+      "Konflikty z ludźmi, do których mogą prowadzić łatwo dostępne odpady lub dokarmianie."
+    ],
+    "dzialania": [
+      "Zabezpieczać odpady i nigdy nie dokarmiać dzikich niedźwiedzi.",
+      "Zachować dystans i stosować się do zaleceń służb na terenach górskich."
+    ],
+    "regionPogody": "Tatry (punkt orientacyjny)",
+    "latitude": 49.25,
+    "longitude": 20.03
+  },
+  {
+    "id": "morswin",
+    "nazwa": "Morświn",
+    "kategoria": "CR",
+    "siedlisko": "Przybrzeżne i otwarte wody Bałtyku.",
+    "zagrozenia": [
+      "Przypadkowe zaplątywanie się w narzędzia połowowe.",
+      "Hałas podwodny i pogarszanie jakości środowiska morskiego."
+    ],
+    "dzialania": [
+      "Wspierać ograniczanie przyłowu i monitoring populacji.",
+      "Zgłaszać znalezione na brzegu morświny właściwym służbom; nie dotykać zwierzęcia."
+    ],
+    "regionPogody": "Wybrzeże Zatoki Gdańskiej (punkt orientacyjny)",
+    "latitude": 54.45,
+    "longitude": 18.65
+  },
+  {
+    "id": "orzel-przedni",
+    "nazwa": "Orzeł przedni",
+    "kategoria": "EN",
+    "siedlisko": "Rozległe tereny górskie i spokojne miejsca lęgowe.",
+    "zagrozenia": [
+      "Płoszenie w pobliżu gniazd.",
+      "Utrata lub pogorszenie jakości miejsc żerowania i lęgów."
+    ],
+    "dzialania": [
+      "Chronić strefy gniazdowania i przestrzegać ograniczeń wstępu.",
+      "Wspierać monitoring oraz ochronę dużych, spokojnych siedlisk."
+    ],
+    "regionPogody": "Bieszczady (punkt orientacyjny)",
+    "latitude": 49.2,
+    "longitude": 22.35
+  },
+  {
+    "id": "puchacz",
+    "nazwa": "Puchacz",
+    "kategoria": "NT",
+    "siedlisko": "Rozległe lasy i tereny podmokłe z dogodnymi miejscami lęgowymi.",
+    "zagrozenia": [
+      "Płoszenie w pobliżu gniazd i utrata spokojnych siedlisk.",
+      "Kolizje z infrastrukturą."
+    ],
+    "dzialania": [
+      "Chronić miejsca lęgowe i ograniczać aktywność człowieka w ich pobliżu.",
+      "Zachowywać naturalne siedliska i zgłaszać zagrożenia odpowiednim służbom."
+    ],
+    "regionPogody": "Północno-wschodnia Polska (punkt orientacyjny)",
+    "latitude": 53.0,
+    "longitude": 22.3
+  },
+  {
+    "id": "nocek-lydkowlosy",
+    "nazwa": "Nocek łydkowłosy",
+    "kategoria": "VU",
+    "siedlisko": "Wody śródlądowe oraz kryjówki letnie i zimowe.",
+    "zagrozenia": [
+      "Utrata lub niepokojenie kryjówek.",
+      "Pogarszanie jakości żerowisk i oświetlanie tras przelotu."
+    ],
+    "dzialania": [
+      "Chronić kryjówki i nie wchodzić do miejsc zimowania nietoperzy.",
+      "Zachowywać zadrzewienia nad wodami i ograniczać zbędne oświetlenie."
+    ],
+    "regionPogody": "Polska centralna (punkt orientacyjny)",
+    "latitude": 52.23,
+    "longitude": 21.01
+  }
+]

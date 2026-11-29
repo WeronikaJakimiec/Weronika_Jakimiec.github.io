@@ -16,6 +16,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="js/gatunki-przewodnik.js" defer></script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -73,8 +74,9 @@
       <section class="section-box galeria-sekcja" aria-labelledby="galeria-title">
         <h2 id="galeria-title">Galeria wybranych zwierząt</h2>
         <p>
-          Przewijaj zdjęcia przyciskami lub klawiszami strzałek. Nazwy zwierząt
-          są widoczne nad zdjęciami.
+          Galeria przesuwa się powoli. Przewijanie przyciskami, dotykiem lub
+          touchpadem wstrzyma ją na chwilę. Możesz też zatrzymać ją przyciskiem
+          „Pauza”. Nazwy zwierząt są widoczne nad zdjęciami.
         </p>
         <div class="galeria-przyciski">
           <button
@@ -90,6 +92,14 @@
             aria-label="Przewiń galerię w prawo"
           >
             Następne &rarr;
+          </button>
+          <button
+            id="galeria-auto-toggle"
+            type="button"
+            aria-label="Wstrzymaj automatyczne przewijanie"
+            aria-pressed="false"
+          >
+            Pauza
           </button>
         </div>
         <div
@@ -264,59 +274,7 @@
         </div>
       </section>
 
-      <section class="section-box">
-        <h2>CR — gatunki skrajnie zagrożone</h2>
-        <p>
-          CR oznacza gatunki skrajnie zagrożone według klasyfikacji przywołanej
-          w źródle.
-        </p>
-        <ul>
-          <li>Głuszec</li>
-          <li>Kraska</li>
-          <li>Sokół wędrowny</li>
-          <li>Wąż Eskulapa</li>
-        </ul>
-      </section>
-
-      <section class="section-box">
-        <h2>EN — gatunki silnie zagrożone</h2>
-        <p>
-          EN oznacza gatunki bardzo wysokiego ryzyka w klasyfikacji przywołanej
-          w źródle.
-        </p>
-        <ul>
-          <li>Cietrzew</li>
-          <li>Żbik</li>
-          <li>Żubr</li>
-          <li>Żółw błotny</li>
-        </ul>
-      </section>
-
-      <section class="section-box">
-        <h2>VU — gatunki narażone na wyginięcie</h2>
-        <p>
-          VU oznacza gatunki narażone na wyginięcie w klasyfikacji przywołanej w
-          źródle.
-        </p>
-        <ul>
-          <li>Gniewosz plamisty</li>
-          <li>Wodniczka</li>
-          <li>Piekielnica</li>
-        </ul>
-      </section>
-
-      <section class="section-box">
-        <h2>NT — gatunki bliskie zagrożenia</h2>
-        <p>
-          NT oznacza gatunki bliskie zagrożenia według klasyfikacji przywołanej
-          w źródle.
-        </p>
-        <ul>
-          <li>Ryś</li>
-          <li>Wilk</li>
-          <li>Niedźwiedź brunatny</li>
-        </ul>
-      </section>
+      <div id="kategorie-gatunkow" aria-live="polite"></div>
 
       <section class="section-box">
         <h2>Co oznaczają te skróty?</h2>
@@ -331,38 +289,67 @@
         <h2>Zestawienie gatunków wymienionych na stronie</h2>
         <p>
           To zestawienie ma charakter przykładowy i nie jest pełnym wykazem
-          monitorowanych gatunków. Kategorie podano tylko tam, gdzie zostały
-          wymienione powyżej; dla pozostałych gatunków kategoria nie jest tu
-          określona. Więcej informacji o wykorzystanych materiałach znajduje się
-          na stronie <a href="zrodla.html">Źródła</a>.
+          monitorowanych gatunków. Kategorie w zestawieniu i grupach powyżej
+          pochodzą z tych samych danych co przewodnik. Więcej informacji o
+          wykorzystanych materiałach znajduje się na stronie
+          <a href="zrodla.html">Źródła</a>.
         </p>
 
         <div class="lista-gatunkow" id="lista">
-          <ul>
-            <li>Głuszec (CR)</li>
-            <li>Kraska (CR)</li>
-            <li>Sokół wędrowny (CR)</li>
-            <li>Wąż Eskulapa (CR)</li>
-            <li>Cietrzew (EN)</li>
-            <li>Żbik (EN)</li>
-            <li>Żubr (EN)</li>
-            <li>Żółw błotny (EN)</li>
-            <li>Gniewosz plamisty (VU)</li>
-            <li>Wodniczka (VU)</li>
-            <li>Piekielnica (VU)</li>
-            <li>Ryś (NT)</li>
-            <li>Wilk (NT)</li>
-            <li>Niedźwiedź brunatny (NT)</li>
-            <li>Morświn</li>
-            <li>Orzeł przedni</li>
-            <li>Puchacz</li>
-            <li>Nocek łydkowłosy</li>
-          </ul>
+          <ul id="pelna-lista-gatunkow"></ul>
         </div>
 
         <div class="przyciski">
           <button id="dol" type="button">Przewiń listę w dół</button>
           <button id="gora" type="button">Przewiń listę na górę</button>
+        </div>
+      </section>
+
+      <section
+        class="section-box przewodnik-sekcja"
+        aria-labelledby="przewodnik-title"
+      >
+        <h2 class="przewodnik-tytul" id="przewodnik-title">
+          <span class="przewodnik-tytul-ikona" aria-hidden="true">
+            <i class="bi bi-shield-check"></i>
+          </span>
+          Jak chronić wybrane gatunki?
+        </h2>
+        <p>
+          Wybierz gatunek, aby zobaczyć przykładowe zagrożenia i działania
+          ochronne. Informacje mają charakter edukacyjny. Pogoda dotyczy
+          orientacyjnego punktu w regionie siedliska, a nie dokładnego miejsca
+          występowania zwierząt.
+        </p>
+        <p class="przewodnik-data" id="przewodnik-data"></p>
+        <p
+          class="przewodnik-status"
+          id="przewodnik-status"
+          role="status"
+          aria-live="polite"
+        >
+          Wczytywanie listy gatunków…
+        </p>
+        <div class="przewodnik-uklad">
+          <div>
+            <h3 class="przewodnik-lista-tytul" id="przewodnik-lista-title">
+              <i class="bi bi-binoculars" aria-hidden="true"></i>
+              Wybierz gatunek
+            </h3>
+            <ul
+              class="przewodnik-lista"
+              id="przewodnik-lista"
+              aria-labelledby="przewodnik-lista-title"
+            ></ul>
+          </div>
+          <article
+            class="przewodnik-szczegoly"
+            id="przewodnik-szczegoly"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <p>Szczegóły wybranego gatunku pojawią się tutaj.</p>
+          </article>
         </div>
       </section>
     </main>
@@ -417,6 +404,17 @@
       const galeria = document.querySelector("#galeria-zwierzat");
       const przyciskWstecz = document.querySelector("#galeria-wstecz");
       const przyciskDalej = document.querySelector("#galeria-dalej");
+      const przyciskAuto = document.querySelector("#galeria-auto-toggle");
+      const sekcjaGalerii = galeria.closest(".galeria-sekcja");
+      const preferujeOgraniczonyRuch = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      const czasMiedzyKartami = 5000;
+      const czasWznowienia = 6000;
+      let timerAutomatyczny;
+      let timerWznowienia;
+      let pauzaReczna = false;
+      let wskaznikWcisniety = false;
 
       const aktualizujPrzyciskiGalerii = () => {
         const maksymalnePrzewiniecie =
@@ -442,13 +440,143 @@
         });
       };
 
-      przyciskWstecz.addEventListener("click", () => przewinGalerie(-1));
-      przyciskDalej.addEventListener("click", () => przewinGalerie(1));
+      const wyczyscTimery = () => {
+        window.clearTimeout(timerAutomatyczny);
+        window.clearTimeout(timerWznowienia);
+      };
+
+      const przewinAutomatycznie = () => {
+        if (
+          pauzaReczna ||
+          preferujeOgraniczonyRuch.matches ||
+          document.hidden ||
+          wskaznikWcisniety
+        ) {
+          return;
+        }
+
+        const maksymalnePrzewiniecie =
+          galeria.scrollWidth - galeria.clientWidth;
+
+        if (maksymalnePrzewiniecie > 5) {
+          if (galeria.scrollLeft >= maksymalnePrzewiniecie - 5) {
+            galeria.scrollTo({ left: 0, behavior: "smooth" });
+          } else {
+            przewinGalerie(1);
+          }
+        }
+
+        zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
+      };
+
+      const zaplanujAutomatycznePrzewijanie = (opoznienie) => {
+        window.clearTimeout(timerAutomatyczny);
+        if (
+          pauzaReczna ||
+          preferujeOgraniczonyRuch.matches ||
+          document.hidden ||
+          wskaznikWcisniety
+        ) {
+          return;
+        }
+
+        timerAutomatyczny = window.setTimeout(
+          przewinAutomatycznie,
+          opoznienie,
+        );
+      };
+
+      const wznowPoBezczynnosci = () => {
+        window.clearTimeout(timerWznowienia);
+        window.clearTimeout(timerAutomatyczny);
+        if (pauzaReczna || preferujeOgraniczonyRuch.matches) {
+          return;
+        }
+
+        timerWznowienia = window.setTimeout(() => {
+          przewinAutomatycznie();
+        }, czasWznowienia);
+      };
+
+      const zarejestrujAktywnosc = () => {
+        if (!pauzaReczna && !preferujeOgraniczonyRuch.matches) {
+          wznowPoBezczynnosci();
+        }
+      };
+
+      const aktualizujPrzyciskAuto = () => {
+        przyciskAuto.disabled = preferujeOgraniczonyRuch.matches;
+        przyciskAuto.setAttribute(
+          "aria-label",
+          preferujeOgraniczonyRuch.matches
+            ? "Automatyczne przewijanie wyłączone w ustawieniach ograniczania ruchu"
+            : pauzaReczna
+              ? "Wznów automatyczne przewijanie"
+              : "Wstrzymaj automatyczne przewijanie",
+        );
+      };
+
+      przyciskWstecz.addEventListener("click", () => {
+        zarejestrujAktywnosc();
+        przewinGalerie(-1);
+      });
+      przyciskDalej.addEventListener("click", () => {
+        zarejestrujAktywnosc();
+        przewinGalerie(1);
+      });
+      przyciskAuto.addEventListener("click", () => {
+        pauzaReczna = !pauzaReczna;
+        przyciskAuto.setAttribute("aria-pressed", String(pauzaReczna));
+        przyciskAuto.textContent = pauzaReczna ? "Wznów" : "Pauza";
+        aktualizujPrzyciskAuto();
+
+        if (pauzaReczna) {
+          wyczyscTimery();
+        } else {
+          wznowPoBezczynnosci();
+        }
+      });
+
+      sekcjaGalerii.addEventListener("mouseenter", zarejestrujAktywnosc);
+      sekcjaGalerii.addEventListener("focusin", zarejestrujAktywnosc);
+      sekcjaGalerii.addEventListener("pointerdown", () => {
+        wskaznikWcisniety = true;
+        wyczyscTimery();
+      });
+      window.addEventListener("pointerup", () => {
+        wskaznikWcisniety = false;
+        zarejestrujAktywnosc();
+      });
+      window.addEventListener("pointercancel", () => {
+        wskaznikWcisniety = false;
+        zarejestrujAktywnosc();
+      });
+      sekcjaGalerii.addEventListener("wheel", zarejestrujAktywnosc, {
+        passive: true,
+      });
+      sekcjaGalerii.addEventListener("keydown", zarejestrujAktywnosc);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          wyczyscTimery();
+        } else {
+          zarejestrujAktywnosc();
+        }
+      });
+      preferujeOgraniczonyRuch.addEventListener("change", () => {
+        aktualizujPrzyciskAuto();
+        if (preferujeOgraniczonyRuch.matches) {
+          wyczyscTimery();
+        } else {
+          zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
+        }
+      });
       galeria.addEventListener("scroll", aktualizujPrzyciskiGalerii, {
         passive: true,
       });
       window.addEventListener("resize", aktualizujPrzyciskiGalerii);
+      aktualizujPrzyciskAuto();
       aktualizujPrzyciskiGalerii();
+      zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
     </script>
   </body>
 </html>
