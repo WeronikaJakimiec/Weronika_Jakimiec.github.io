@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa siedlisk — Czerwona lista gatunków</title>
+
+    <meta name="author" content="Weronika Jakimiec" />
+    <meta
+      name="description"
+      content="Interaktywna mapa orientacyjnych obszarów ważnych dla siedlisk zagrożonych zwierząt w Polsce."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="js/mapa-gatunkow.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-container">
+        <img
+          src="images/logo-strona.jpg"
+          alt="Logo Czerwonej Listy IUCN"
+          class="logo"
+        />
+        <div class="header-text">
+          <h1>
+            <a href="index.html">Czerwona lista gatunków zagrożonych w Polsce</a>
+          </h1>
+          <p class="slogan">Zadbajmy o naszą przyrodę</p>
+        </div>
+      </div>
+      <nav>
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Otwórz menu"
+          aria-controls="menu-list"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <ul class="menu" id="menu-list">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="gatunki.html">Zagrożone gatunki</a></li>
+          <li><a href="mapa.html" aria-current="page">Mapa siedlisk</a></li>
+          <li><a href="ochrona.html">Jak je chronić?</a></li>
+          <li><a href="zrodla.html">Źródła</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="content page-content mapa-strona">
+      <div class="mapa-wstep">
+        <span class="mapa-znacznik">
+          <i class="bi bi-map-fill" aria-hidden="true"></i>
+          Poznaj ważne środowiska
+        </span>
+        <h2>Mapa siedlisk zagrożonych zwierząt</h2>
+        <p>
+          Wybierz gatunek z listy, aby zobaczyć jego siedlisko oraz powiązane
+          z nim przykładowe obszary na mapie. Możesz przesuwać i przybliżać mapę.
+        </p>
+      </div>
+
+      <section class="mapa-uklad" aria-label="Interaktywna mapa i wybór gatunku">
+        <aside class="mapa-panel">
+          <div class="mapa-panel-naglowek">
+            <span class="mapa-ikona" aria-hidden="true">
+              <i class="bi bi-compass-fill"></i>
+            </span>
+            <div>
+              <h3>Wybierz gatunek</h3>
+              <p>Wszystkie gatunki z przewodnika</p>
+            </div>
+          </div>
+          <p
+            id="mapa-status"
+            class="mapa-status"
+            role="status"
+            aria-live="polite"
+          >
+            Wczytywanie danych mapy…
+          </p>
+          <ul
+            id="mapa-lista"
+            class="mapa-lista"
+            aria-label="Gatunki do wyboru"
+          ></ul>
+          <div class="mapa-legenda" aria-label="Legenda typów siedlisk">
+            <h4>Typy siedlisk</h4>
+            <span><i class="legenda-kolor legenda-mokradla"></i>Mokradła</span>
+            <span><i class="legenda-kolor legenda-lasy"></i>Lasy</span>
+            <span><i class="legenda-kolor legenda-gory"></i>Góry</span>
+            <span><i class="legenda-kolor legenda-wybrzeze"></i>Wybrzeże</span>
+            <span><i class="legenda-kolor legenda-rolnicze"></i>Krajobraz rolniczy</span>
+            <span><i class="legenda-kolor legenda-skaly"></i>Tereny otwarte i skaliste</span>
+            <span><i class="legenda-kolor legenda-rzeki"></i>Rzeki i doliny</span>
+          </div>
+        </aside>
+
+        <div
+          id="mapa"
+          class="mapa-kontener"
+          role="region"
+          aria-label="Mapa Polski z siedliskami wybranego gatunku"
+        ></div>
+      </section>
+
+      <section
+        id="mapa-szczegoly"
+        class="mapa-szczegoly"
+        aria-live="polite"
+        aria-busy="true"
+        aria-labelledby="mapa-szczegoly-tytul"
+      >
+        <p id="mapa-szczegoly-tytul">
+          Wybierz gatunek, aby zobaczyć jego siedliska.
+        </p>
+      </section>
+
+      <p class="mapa-uwaga">
+        <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+        Kolorowe wielokąty pokazują uproszczone, przykładowe strefy siedliskowe,
+        a nie pełny zasięg gatunku ani oficjalne granice terenów chronionych.
+        Nie wskazują stanowisk zwierząt i nie służą do planowania terenowego.
+      </p>
+    </main>
+
+    <footer>
+      <div class="content footer-content">
+        <h2>Informacje o stronie</h2>
+        <p>Autor: Weronika Jakimiec</p>
+        <p>
+          Kontakt:
+          <a href="mailto:256132@edu.p.lodz.pl">256132@edu.p.lodz.pl</a>
+        </p>
+      </div>
+      <div class="copyright">
+        <p>2026 Czerwona lista gatunków zagrożonych w Polsce</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.querySelector("#menu-toggle");
+      const menu = document.querySelector(".menu");
+
+      hamburger.addEventListener("click", () => {
+        const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
+        hamburger.setAttribute("aria-expanded", String(!isExpanded));
+        hamburger.setAttribute(
+          "aria-label",
+          isExpanded ? "Otwórz menu" : "Zamknij menu",
+        );
+        menu.classList.toggle("active", !isExpanded);
+      });
+    </script>
+  </body>
+</html>
