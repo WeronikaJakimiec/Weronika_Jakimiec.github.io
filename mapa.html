@@ -12,6 +12,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="js/site.js" defer></script>
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -27,6 +28,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Pomiń do treści głównej</a>
     <header>
       <div class="header-container">
         <img
@@ -61,7 +63,7 @@
       </nav>
     </header>
 
-    <main class="content page-content mapa-strona">
+    <main class="content page-content mapa-strona" id="main-content">
       <div class="mapa-wstep">
         <span class="mapa-znacznik">
           <i class="bi bi-map-fill" aria-hidden="true"></i>
@@ -98,16 +100,44 @@
             class="mapa-lista"
             aria-label="Gatunki do wyboru"
           ></ul>
-          <div class="mapa-legenda" aria-label="Legenda typów siedlisk">
-            <h4>Typy siedlisk</h4>
-            <span><i class="legenda-kolor legenda-mokradla"></i>Mokradła</span>
-            <span><i class="legenda-kolor legenda-lasy"></i>Lasy</span>
-            <span><i class="legenda-kolor legenda-gory"></i>Góry</span>
-            <span><i class="legenda-kolor legenda-wybrzeze"></i>Wybrzeże</span>
-            <span><i class="legenda-kolor legenda-rolnicze"></i>Krajobraz rolniczy</span>
-            <span><i class="legenda-kolor legenda-skaly"></i>Tereny otwarte i skaliste</span>
-            <span><i class="legenda-kolor legenda-rzeki"></i>Rzeki i doliny</span>
-          </div>
+          <fieldset class="mapa-legenda">
+            <legend>Filtruj typy siedlisk</legend>
+            <label>
+              <input type="checkbox" data-typ-siedliska="mokradla" checked />
+              <i class="legenda-kolor legenda-mokradla" aria-hidden="true"></i>
+              Mokradła
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="lasy" checked />
+              <i class="legenda-kolor legenda-lasy" aria-hidden="true"></i>
+              Lasy
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="gory" checked />
+              <i class="legenda-kolor legenda-gory" aria-hidden="true"></i>
+              Góry
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="wybrzeze" checked />
+              <i class="legenda-kolor legenda-wybrzeze" aria-hidden="true"></i>
+              Wybrzeże
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="rolnicze" checked />
+              <i class="legenda-kolor legenda-rolnicze" aria-hidden="true"></i>
+              Krajobraz rolniczy
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="skaly" checked />
+              <i class="legenda-kolor legenda-skaly" aria-hidden="true"></i>
+              Tereny otwarte i skaliste
+            </label>
+            <label>
+              <input type="checkbox" data-typ-siedliska="rzeki" checked />
+              <i class="legenda-kolor legenda-rzeki" aria-hidden="true"></i>
+              Rzeki i doliny
+            </label>
+          </fieldset>
         </aside>
 
         <div
@@ -148,23 +178,8 @@
         </p>
       </div>
       <div class="copyright">
-        <p>2026 Czerwona lista gatunków zagrożonych w Polsce</p>
+        <p><span id="current-year">2026</span> Czerwona lista gatunków zagrożonych w Polsce</p>
       </div>
     </footer>
-
-    <script>
-      const hamburger = document.querySelector("#menu-toggle");
-      const menu = document.querySelector(".menu");
-
-      hamburger.addEventListener("click", () => {
-        const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
-        hamburger.setAttribute("aria-expanded", String(!isExpanded));
-        hamburger.setAttribute(
-          "aria-label",
-          isExpanded ? "Otwórz menu" : "Zamknij menu",
-        );
-        menu.classList.toggle("active", !isExpanded);
-      });
-    </script>
   </body>
 </html>

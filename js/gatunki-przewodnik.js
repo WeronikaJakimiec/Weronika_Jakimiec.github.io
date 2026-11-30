@@ -5,6 +5,11 @@
   const dataElement = document.querySelector("#przewodnik-data");
   const kategorieElement = document.querySelector("#kategorie-gatunkow");
   const pelnaListaElement = document.querySelector("#pelna-lista-gatunkow");
+  const szukajElement = document.querySelector("#gatunek-szukaj");
+  const grupaElement = document.querySelector("#gatunek-grupa");
+  const kategoriaElement = document.querySelector("#gatunek-kategoria");
+  const resetElement = document.querySelector("#gatunek-reset");
+  const licznikElement = document.querySelector("#przewodnik-licznik");
 
   if (
     !listaElement ||
@@ -12,7 +17,12 @@
     !statusElement ||
     !dataElement ||
     !kategorieElement ||
-    !pelnaListaElement
+    !pelnaListaElement ||
+    !szukajElement ||
+    !grupaElement ||
+    !kategoriaElement ||
+    !resetElement ||
+    !licznikElement
   ) {
     return;
   }
@@ -44,6 +54,15 @@
   });
 
   let kontrolerPogody;
+  let wszystkieGatunki = [];
+  let wybranyGatunekId;
+
+  const nazwyGrup = {
+    ssak: "Ssak",
+    ptak: "Ptak",
+    gad: "Gad",
+    ryba: "Ryba",
+  };
 
   const ustawStatus = (wiadomosc, blad = false) => {
     statusElement.textContent = wiadomosc;
@@ -326,6 +345,8 @@
   };
 
   const wybierzGatunek = (gatunek, przycisk) => {
+    wybranyGatunekId = gatunek.id;
+
     if (kontrolerPogody) {
       kontrolerPogody.abort();
     }
@@ -349,9 +370,27 @@
         `przewodnik-kategoria ${klasaKategorii(gatunek.kategoria)}`,
         gatunek.kategoria,
       ),
+      utworzElement(
+        "span",
+        "przewodnik-kategoria-opis",
+        kategorie[gatunek.kategoria].nazwa,
+      ),
     );
     glowa.append(tytul, kategoriaBlok);
     szczegolyElement.append(glowa);
+
+    szczegolyElement.append(
+      utworzElement(
+        "p",
+        "przewodnik-nazwa-lacinska",
+        gatunek.nazwaLacinska,
+      ),
+      utworzElement(
+        "p",
+        "przewodnik-grupa",
+        nazwyGrup[gatunek.grupa],
+      ),
+    );
 
     const siedlisko = utworzElement("p", "przewodnik-siedlisko");
     siedlisko.append(
@@ -375,6 +414,28 @@
     );
     szczegolyElement.append(kartyDanych);
 
+    const zrodlo = utworzElement("p", "przewodnik-zrodlo");
+    const linkZrodla = utworzElement("a", "");
+    const zrodloPtak = gatunek.grupa === "ptak";
+    linkZrodla.href = zrodloPtak
+      ? "zrodla.html#lista-ptakow"
+      : "zrodla.html#opracowania-iop";
+    linkZrodla.textContent = zrodloPtak
+      ? "Czerwona lista ptaków Polski (2020)"
+      : "Opracowania IOP PAN (2001–2002)";
+    zrodlo.append(
+      document.createTextNode("Źródło kategorii: "),
+      linkZrodla,
+      document.createTextNode("."),
+    );
+    const linkMapy = utworzElement(
+      "a",
+      "przewodnik-mapa-link",
+      "Pokaż przykładowe strefy na mapie",
+    );
+    linkMapy.href = `mapa.html?gatunek=${encodeURIComponent(gatunek.id)}`;
+    szczegolyElement.append(zrodlo, linkMapy);
+
     const panelPogody = utworzElement("section", "pogoda-panel");
     const tytulPogody = utworzElement("h4", "");
     tytulPogody.append(
@@ -391,6 +452,8 @@
     gatunek &&
     typeof gatunek.id === "string" &&
     typeof gatunek.nazwa === "string" &&
+    typeof gatunek.nazwaLacinska === "string" &&
+    Object.prototype.hasOwnProperty.call(nazwyGrup, gatunek.grupa) &&
     Object.prototype.hasOwnProperty.call(kategorie, gatunek.kategoria) &&
     typeof gatunek.siedlisko === "string" &&
     Array.isArray(gatunek.zagrozenia) &&
@@ -406,6 +469,91 @@
     Number.isFinite(gatunek.longitude) &&
     gatunek.longitude >= -180 &&
     gatunek.longitude <= 180;
+
+  const normalizujTekst = (tekst) =>
+    tekst
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("pl-PL")
+      .replace(/ł/g, "l");
+
+  const utworzPrzyciskGatunku = (gatunek) => {
+    const element = document.createElement("li");
+    const przycisk = utworzElement("button", "przewodnik-wybor");
+    przycisk.type = "button";
+    przycisk.dataset.gatunekId = gatunek.id;
+    przycisk.setAttribute(
+      "aria-pressed",
+      String(gatunek.id === wybranyGatunekId),
+    );
+    przycisk.append(
+      utworzIkone("bi bi-leaf-fill"),
+      utworzElement("span", "przewodnik-gatunek-nazwa", gatunek.nazwa),
+      utworzElement(
+        "span",
+        "przewodnik-gatunek-lacinska",
+        gatunek.nazwaLacinska,
+      ),
+      utworzElement(
+        "span",
+        `przewodnik-kategoria ${klasaKategorii(gatunek.kategoria)}`,
+        gatunek.kategoria,
+      ),
+    );
+    przycisk.addEventListener("click", () =>
+      wybierzGatunek(gatunek, przycisk),
+    );
+    element.append(przycisk);
+    return element;
+  };
+
+  const filtrujListe = () => {
+    const zapytanie = normalizujTekst(szukajElement.value.trim());
+    const wybranaGrupa = grupaElement.value;
+    const wybranaKategoria = kategoriaElement.value;
+    const widoczneGatunki = wszystkieGatunki.filter((gatunek) => {
+      const pasujeDoNazwy =
+        !zapytanie ||
+        normalizujTekst(`${gatunek.nazwa} ${gatunek.nazwaLacinska}`).includes(
+          zapytanie,
+        );
+      return (
+        pasujeDoNazwy &&
+        (!wybranaGrupa || gatunek.grupa === wybranaGrupa) &&
+        (!wybranaKategoria || gatunek.kategoria === wybranaKategoria)
+      );
+    });
+
+    listaElement.replaceChildren(
+      ...widoczneGatunki.map(utworzPrzyciskGatunku),
+    );
+    licznikElement.textContent =
+      widoczneGatunki.length > 0
+        ? `Znaleziono ${widoczneGatunki.length} z ${wszystkieGatunki.length} gatunków.`
+        : "Nie znaleziono gatunków. Zmień lub wyczyść filtry.";
+
+    if (!widoczneGatunki.some((gatunek) => gatunek.id === wybranyGatunekId)) {
+      if (kontrolerPogody) {
+        kontrolerPogody.abort();
+      }
+      wybranyGatunekId = undefined;
+      szczegolyElement.replaceChildren(
+        utworzElement("p", "", "Wybierz gatunek, aby zobaczyć jego szczegóły."),
+      );
+      szczegolyElement.setAttribute("aria-busy", "false");
+    }
+  };
+
+  szukajElement.addEventListener("input", filtrujListe);
+  grupaElement.addEventListener("change", filtrujListe);
+  kategoriaElement.addEventListener("change", filtrujListe);
+  resetElement.addEventListener("click", () => {
+    szukajElement.value = "";
+    grupaElement.value = "";
+    kategoriaElement.value = "";
+    filtrujListe();
+    szukajElement.focus();
+  });
 
   const wczytajGatunki = async () => {
     try {
@@ -425,31 +573,17 @@
       }
 
       renderujKategorie(gatunki);
-      listaElement.replaceChildren();
-      gatunki.forEach((gatunek, indeks) => {
-        const element = document.createElement("li");
-        const przycisk = utworzElement("button", "przewodnik-wybor");
-        przycisk.type = "button";
-        przycisk.setAttribute("aria-pressed", "false");
-        przycisk.append(
-          utworzIkone("bi bi-leaf-fill"),
-          utworzElement("span", "przewodnik-gatunek-nazwa", gatunek.nazwa),
-          utworzElement(
-            "span",
-            `przewodnik-kategoria ${klasaKategorii(gatunek.kategoria)}`,
-            gatunek.kategoria,
-          ),
-        );
-        przycisk.addEventListener("click", () =>
-          wybierzGatunek(gatunek, przycisk),
-        );
-        element.append(przycisk);
-        listaElement.append(element);
-
-        if (indeks === 0) {
-          wybierzGatunek(gatunek, przycisk);
-        }
-      });
+      wszystkieGatunki = gatunki;
+      filtrujListe();
+      const pierwszyPrzycisk = listaElement.querySelector(
+        ".przewodnik-wybor",
+      );
+      const pierwszyGatunek = wszystkieGatunki.find(
+        (gatunek) => gatunek.id === pierwszyPrzycisk?.dataset.gatunekId,
+      );
+      if (pierwszyGatunek && pierwszyPrzycisk) {
+        wybierzGatunek(pierwszyGatunek, pierwszyPrzycisk);
+      }
       ustawStatus("");
     } catch (blad) {
       console.error("Nie udało się wczytać listy gatunków.", blad);

@@ -2,6 +2,8 @@
   {
     "id": "gluszec",
     "nazwa": "Głuszec",
+    "nazwaLacinska": "Tetrao urogallus",
+    "grupa": "ptak",
     "kategoria": "VU",
     "siedlisko": "Rozległe, spokojne kompleksy leśne.",
     "zagrozenia": [
@@ -19,6 +21,8 @@
   {
     "id": "kraska",
     "nazwa": "Kraska",
+    "nazwaLacinska": "Coracias garrulus",
+    "grupa": "ptak",
     "kategoria": "CR",
     "siedlisko": "Otwarty krajobraz rolniczy z pastwiskami i starymi drzewami.",
     "zagrozenia": [
@@ -36,6 +40,8 @@
   {
     "id": "sokol-wedrowny",
     "nazwa": "Sokół wędrowny",
+    "nazwaLacinska": "Falco peregrinus",
+    "grupa": "ptak",
     "kategoria": "VU",
     "siedlisko": "Miejsca lęgowe na skałach, w lasach i w środowisku miejskim.",
     "zagrozenia": [
@@ -53,6 +59,8 @@
   {
     "id": "waz-eskulapa",
     "nazwa": "Wąż Eskulapa",
+    "nazwaLacinska": "Zamenis longissimus",
+    "grupa": "gad",
     "kategoria": "CR",
     "siedlisko": "Ciepłe, zróżnicowane siedliska leśne i ich nasłonecznione obrzeża.",
     "zagrozenia": [
@@ -70,6 +78,8 @@
   {
     "id": "cietrzew",
     "nazwa": "Cietrzew",
+    "nazwaLacinska": "Lyrurus tetrix",
+    "grupa": "ptak",
     "kategoria": "EN",
     "siedlisko": "Otwarte i półotwarte tereny, w tym wrzosowiska i torfowiska.",
     "zagrozenia": [
@@ -87,6 +97,8 @@
   {
     "id": "zbik",
     "nazwa": "Żbik",
+    "nazwaLacinska": "Felis silvestris",
+    "grupa": "ssak",
     "kategoria": "EN",
     "siedlisko": "Duże kompleksy leśne, szczególnie w południowej Polsce.",
     "zagrozenia": [
@@ -104,6 +116,8 @@
   {
     "id": "zubr",
     "nazwa": "Żubr",
+    "nazwaLacinska": "Bison bonasus",
+    "grupa": "ssak",
     "kategoria": "EN",
     "siedlisko": "Duże kompleksy leśne i sąsiadujące z nimi łąki.",
     "zagrozenia": [
@@ -121,6 +135,8 @@
   {
     "id": "zolw-blotny",
     "nazwa": "Żółw błotny",
+    "nazwaLacinska": "Emys orbicularis",
+    "grupa": "gad",
     "kategoria": "EN",
     "siedlisko": "Płytkie zbiorniki, mokradła i sąsiadujące z nimi miejsca lęgowe.",
     "zagrozenia": [
@@ -138,6 +154,8 @@
   {
     "id": "gniewosz-plamisty",
     "nazwa": "Gniewosz plamisty",
+    "nazwaLacinska": "Coronella austriaca",
+    "grupa": "gad",
     "kategoria": "VU",
     "siedlisko": "Nasłonecznione, zróżnicowane tereny z kryjówkami.",
     "zagrozenia": [
@@ -155,6 +173,8 @@
   {
     "id": "wodniczka",
     "nazwa": "Wodniczka",
+    "nazwaLacinska": "Acrocephalus paludicola",
+    "grupa": "ptak",
     "kategoria": "VU",
     "siedlisko": "Rozległe, otwarte mokradła i torfowiska.",
     "zagrozenia": [
@@ -172,6 +192,8 @@
   {
     "id": "piekielnica",
     "nazwa": "Piekielnica",
+    "nazwaLacinska": "Alburnoides bipunctatus",
+    "grupa": "ryba",
     "kategoria": "VU",
     "siedlisko": "Czyste, płynące wody o naturalnym charakterze.",
     "zagrozenia": [
@@ -189,6 +211,8 @@
   {
     "id": "rys",
     "nazwa": "Ryś",
+    "nazwaLacinska": "Lynx lynx",
+    "grupa": "ssak",
     "kategoria": "NT",
     "siedlisko": "Rozległe lasy połączone korytarzami ekologicznymi.",
     "zagrozenia": [
@@ -206,6 +230,8 @@
   {
     "id": "wilk",
     "nazwa": "Wilk",
+    "nazwaLacinska": "Canis lupus",
+    "grupa": "ssak",
     "kategoria": "NT",
     "siedlisko": "Duże, połączone kompleksy leśne i obszary o małej presji człowieka.",
     "zagrozenia": [
@@ -223,6 +249,8 @@
   {
     "id": "niedzwiedz-brunatny",
     "nazwa": "Niedźwiedź brunatny",
+    "nazwaLacinska": "Ursus arctos",
+    "grupa": "ssak",
     "kategoria": "NT",
     "siedlisko": "Rozległe, spokojne lasy górskie.",
     "zagrozenia": [
@@ -240,6 +268,8 @@
   {
     "id": "morswin",
     "nazwa": "Morświn",
+    "nazwaLacinska": "Phocoena phocoena",
+    "grupa": "ssak",
     "kategoria": "CR",
     "siedlisko": "Przybrzeżne i otwarte wody Bałtyku.",
     "zagrozenia": [
@@ -257,6 +287,8 @@
   {
     "id": "orzel-przedni",
     "nazwa": "Orzeł przedni",
+    "nazwaLacinska": "Aquila chrysaetos",
+    "grupa": "ptak",
     "kategoria": "EN",
     "siedlisko": "Rozległe tereny górskie i spokojne miejsca lęgowe.",
     "zagrozenia": [
@@ -274,6 +306,8 @@
   {
     "id": "puchacz",
     "nazwa": "Puchacz",
+    "nazwaLacinska": "Bubo bubo",
+    "grupa": "ptak",
     "kategoria": "NT",
     "siedlisko": "Rozległe lasy i tereny podmokłe z dogodnymi miejscami lęgowymi.",
     "zagrozenia": [
@@ -291,6 +325,8 @@
   {
     "id": "nocek-lydkowlosy",
     "nazwa": "Nocek łydkowłosy",
+    "nazwaLacinska": "Myotis dasycneme",
+    "grupa": "ssak",
     "kategoria": "VU",
     "siedlisko": "Wody śródlądowe oraz kryjówki letnie i zimowe.",
     "zagrozenia": [

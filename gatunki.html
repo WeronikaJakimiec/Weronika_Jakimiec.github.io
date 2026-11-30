@@ -16,6 +16,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="js/site.js" defer></script>
     <script src="js/gatunki-przewodnik.js" defer></script>
     <link
       rel="stylesheet"
@@ -24,6 +25,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Pomiń do treści głównej</a>
     <header>
       <div class="header-container">
         <img
@@ -54,7 +56,7 @@
         </button>
         <ul class="menu" id="menu-list">
           <li><a href="index.html">Strona główna</a></li>
-          <li><a href="gatunki.html">Zagrożone gatunki</a></li>
+          <li><a href="gatunki.html" aria-current="page">Zagrożone gatunki</a></li>
           <li><a href="mapa.html">Mapa siedlisk</a></li>
           <li><a href="ochrona.html">Jak je chronić?</a></li>
           <li><a href="zrodla.html">Źródła</a></li>
@@ -62,7 +64,7 @@
       </nav>
     </header>
 
-    <main class="content page-content">
+    <main class="content page-content" id="main-content">
       <h2>Przykłady zagrożonych gatunków</h2>
 
       <p>
@@ -322,6 +324,50 @@
           orientacyjnego punktu w regionie siedliska, a nie dokładnego miejsca
           występowania zwierząt.
         </p>
+        <div
+          class="przewodnik-filtry"
+          role="search"
+          aria-label="Wyszukiwanie i filtrowanie gatunków"
+        >
+          <label>
+            Szukaj gatunku
+            <input
+              id="gatunek-szukaj"
+              type="search"
+              placeholder="Np. żubr lub Bison"
+              autocomplete="off"
+            />
+          </label>
+          <label>
+            Grupa zwierząt
+            <select id="gatunek-grupa">
+              <option value="">Wszystkie grupy</option>
+              <option value="ssak">Ssaki</option>
+              <option value="ptak">Ptaki</option>
+              <option value="gad">Gady</option>
+              <option value="ryba">Ryby</option>
+            </select>
+          </label>
+          <label>
+            Kategoria
+            <select id="gatunek-kategoria">
+              <option value="">Wszystkie kategorie</option>
+              <option value="CR">CR — skrajnie zagrożone</option>
+              <option value="EN">EN — silnie zagrożone</option>
+              <option value="VU">VU — narażone</option>
+              <option value="NT">NT — bliskie zagrożenia</option>
+            </select>
+          </label>
+          <button class="przewodnik-reset" id="gatunek-reset" type="button">
+            Wyczyść filtry
+          </button>
+        </div>
+        <p
+          class="przewodnik-licznik"
+          id="przewodnik-licznik"
+          role="status"
+          aria-live="polite"
+        ></p>
         <p class="przewodnik-data" id="przewodnik-data"></p>
         <p
           class="przewodnik-status"
@@ -341,6 +387,7 @@
               class="przewodnik-lista"
               id="przewodnik-lista"
               aria-labelledby="przewodnik-lista-title"
+              aria-describedby="przewodnik-licznik"
             ></ul>
           </div>
           <article
@@ -366,23 +413,9 @@
       </div>
 
       <div class="copyright">
-        <p>2026 Czerwona lista gatunków zagrożonych w Polsce</p>
+        <p><span id="current-year">2026</span> Czerwona lista gatunków zagrożonych w Polsce</p>
       </div>
     </footer>
-    <script>
-      const hamburger = document.querySelector("#menu-toggle");
-      const menu = document.querySelector(".menu");
-
-      hamburger.addEventListener("click", () => {
-        const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
-        hamburger.setAttribute("aria-expanded", String(!isExpanded));
-        hamburger.setAttribute(
-          "aria-label",
-          isExpanded ? "Otwórz menu" : "Zamknij menu",
-        );
-        menu.classList.toggle("active", !isExpanded);
-      });
-    </script>
     <script>
       const lista = document.querySelector("#lista");
       const przyciskDol = document.querySelector("#dol");

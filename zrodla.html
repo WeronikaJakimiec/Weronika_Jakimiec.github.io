@@ -16,6 +16,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="js/site.js" defer></script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -23,6 +24,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Pomiń do treści głównej</a>
     <header>
       <div class="header-container">
         <img
@@ -56,12 +58,12 @@
           <li><a href="gatunki.html">Zagrożone gatunki</a></li>
           <li><a href="mapa.html">Mapa siedlisk</a></li>
           <li><a href="ochrona.html">Jak je chronić?</a></li>
-          <li><a href="zrodla.html">Źródła</a></li>
+          <li><a href="zrodla.html" aria-current="page">Źródła</a></li>
         </ul>
       </nav>
     </header>
 
-    <main class="content page-content">
+    <main class="content page-content" id="main-content">
       <h2>Źródła informacji</h2>
 
       <p>
@@ -86,7 +88,7 @@
         </p>
       </section>
 
-      <section class="section-box">
+      <section class="section-box" id="lista-ptakow">
         <h2>2. Czerwona lista ptaków Polski (2020)</h2>
         <p>
           Kategorie ptaków w zestawieniu pochodzą z krajowej listy OTOP,
@@ -103,7 +105,7 @@
         </p>
       </section>
 
-      <section class="section-box">
+      <section class="section-box" id="opracowania-iop">
         <h2>3. Czerwone listy zwierząt — IOP PAN</h2>
         <p>
           Dla pozostałych grup wykorzystano krajowe opracowania IOP PAN:
@@ -425,22 +427,8 @@
       </div>
 
       <div class="copyright">
-        <p>2026 Czerwona lista gatunków zagrożonych w Polsce</p>
+        <p><span id="current-year">2026</span> Czerwona lista gatunków zagrożonych w Polsce</p>
       </div>
     </footer>
-    <script>
-      const hamburger = document.querySelector("#menu-toggle");
-      const menu = document.querySelector(".menu");
-
-      hamburger.addEventListener("click", () => {
-        const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
-        hamburger.setAttribute("aria-expanded", String(!isExpanded));
-        hamburger.setAttribute(
-          "aria-label",
-          isExpanded ? "Otwórz menu" : "Zamknij menu",
-        );
-        menu.classList.toggle("active", !isExpanded);
-      });
-    </script>
   </body>
 </html>

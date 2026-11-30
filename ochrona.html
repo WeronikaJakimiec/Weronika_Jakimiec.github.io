@@ -16,6 +16,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="js/site.js" defer></script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -23,6 +24,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Pomiń do treści głównej</a>
     <header>
       <div class="header-container">
         <img
@@ -55,13 +57,13 @@
           <li><a href="index.html">Strona główna</a></li>
           <li><a href="gatunki.html">Zagrożone gatunki</a></li>
           <li><a href="mapa.html">Mapa siedlisk</a></li>
-          <li><a href="ochrona.html">Jak je chronić?</a></li>
+          <li><a href="ochrona.html" aria-current="page">Jak je chronić?</a></li>
           <li><a href="zrodla.html">Źródła</a></li>
         </ul>
       </nav>
     </header>
 
-    <main class="content page-content">
+    <main class="content page-content" id="main-content">
       <h2>Jak możemy chronić zwierzęta?</h2>
 
       <div class="ochrona-lista">
@@ -138,22 +140,8 @@
       </div>
 
       <div class="copyright">
-        <p>2026 Czerwona lista gatunków zagrożonych w Polsce</p>
+        <p><span id="current-year">2026</span> Czerwona lista gatunków zagrożonych w Polsce</p>
       </div>
     </footer>
-    <script>
-      const hamburger = document.querySelector("#menu-toggle");
-      const menu = document.querySelector(".menu");
-
-      hamburger.addEventListener("click", () => {
-        const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
-        hamburger.setAttribute("aria-expanded", String(!isExpanded));
-        hamburger.setAttribute(
-          "aria-label",
-          isExpanded ? "Otwórz menu" : "Zamknij menu",
-        );
-        menu.classList.toggle("active", !isExpanded);
-      });
-    </script>
   </body>
 </html>

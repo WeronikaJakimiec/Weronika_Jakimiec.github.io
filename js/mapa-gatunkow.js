@@ -29,8 +29,13 @@
     maxZoom: 12,
   }).setView([52, 19], 6);
   const popupObszaru = L.popup({ autoClose: true, closeOnClick: true });
+  const filtrySiedlisk = document.querySelectorAll("[data-typ-siedliska]");
+  const aktywneTypySiedlisk = new Set(
+    Array.from(filtrySiedlisk, (filtr) => filtr.dataset.typSiedliska),
+  );
   let daneObszarow;
   let warstwaWybranegoGatunku;
+  let wybranyGatunek;
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -54,6 +59,8 @@
     gatunek &&
     typeof gatunek.id === "string" &&
     typeof gatunek.nazwa === "string" &&
+    typeof gatunek.nazwaLacinska === "string" &&
+    ["ssak", "ptak", "gad", "ryba"].includes(gatunek.grupa) &&
     typeof gatunek.kategoria === "string" &&
     typeof gatunek.siedlisko === "string";
 
@@ -125,18 +132,28 @@
     strefy.append(
       utworzElement("h4", "", "Przykładowe strefy pokazane na mapie"),
     );
-    const listaStref = utworzElement("ul", "mapa-gatunki");
-    obszary.forEach((feature) => {
-      const typ = typySiedlisk[feature.properties.typ];
-      listaStref.append(
+    if (obszary.length > 0) {
+      const listaStref = utworzElement("ul", "mapa-gatunki");
+      obszary.forEach((feature) => {
+        const typ = typySiedlisk[feature.properties.typ];
+        listaStref.append(
+          utworzElement(
+            "li",
+            "",
+            `${feature.properties.nazwa} · ${typ.etykieta}`,
+          ),
+        );
+      });
+      strefy.append(listaStref);
+    } else {
+      strefy.append(
         utworzElement(
-          "li",
+          "p",
           "",
-          `${feature.properties.nazwa} · ${typ.etykieta}`,
+          "Brak widocznych stref przy obecnych filtrach. Włącz inne typy siedlisk.",
         ),
       );
-    });
-    strefy.append(listaStref);
+    }
 
     const uwaga = utworzElement("div", "mapa-wyzwanie");
     const ikonaUwagi = utworzElement("i", "bi bi-info-circle");
@@ -154,56 +171,92 @@
     szczegolyElement.setAttribute("aria-busy", "false");
   };
 
-  const wybierzGatunek = (gatunek, przycisk) => {
-    const obszary = daneObszarow.features.filter((feature) =>
-      feature.properties.gatunki.includes(gatunek.id),
+  const odswiezWybranyGatunek = () => {
+    const obszary = daneObszarow.features.filter(
+      (feature) =>
+        feature.properties.gatunki.includes(wybranyGatunek.id) &&
+        aktywneTypySiedlisk.has(feature.properties.typ),
     );
 
     if (warstwaWybranegoGatunku) {
       mapa.removeLayer(warstwaWybranegoGatunku);
+      warstwaWybranegoGatunku = null;
     }
 
-    warstwaWybranegoGatunku = L.geoJSON(
-      { type: "FeatureCollection", features: obszary },
-      {
-        style: stylObszaru,
-        onEachFeature: (feature, warstwa) => {
-          warstwa.on("click", (zdarzenie) => {
-            mapa.openPopup(
-              popupObszaru
-                .setLatLng(zdarzenie.latlng)
-                .setContent(utworzPopup(feature)),
-            );
-          });
+    if (obszary.length > 0) {
+      warstwaWybranegoGatunku = L.geoJSON(
+        { type: "FeatureCollection", features: obszary },
+        {
+          style: stylObszaru,
+          onEachFeature: (feature, warstwa) => {
+            warstwa.on("click", (zdarzenie) => {
+              mapa.openPopup(
+                popupObszaru
+                  .setLatLng(zdarzenie.latlng)
+                  .setContent(utworzPopup(feature)),
+              );
+            });
+          },
         },
-      },
-    ).addTo(mapa);
+      ).addTo(mapa);
+      mapa.fitBounds(warstwaWybranegoGatunku.getBounds(), {
+        padding: [35, 35],
+        maxZoom: obszary.length === 1 ? 8 : 7,
+      });
+    }
+
+    pokazSzczegoly(wybranyGatunek, obszary);
+    const liczbaStref = obszary.length;
+    const nazwaStref =
+      liczbaStref === 1
+        ? "przykładową strefę"
+        : liczbaStref % 10 >= 2 &&
+            liczbaStref % 10 <= 4 &&
+            (liczbaStref % 100 < 12 || liczbaStref % 100 > 14)
+          ? "przykładowe strefy"
+          : "przykładowych stref";
+    ustawStatus(
+      liczbaStref > 0
+        ? `Wyświetlono ${liczbaStref} ${nazwaStref} dla gatunku: ${wybranyGatunek.nazwa}.`
+        : `Brak widocznych stref dla gatunku: ${wybranyGatunek.nazwa}. Włącz inne typy siedlisk.`,
+    );
+  };
+
+  const wybierzGatunek = (gatunek, przycisk) => {
+    wybranyGatunek = gatunek;
 
     listaElement.querySelectorAll(".mapa-wybor").forEach((element) => {
       element.setAttribute("aria-pressed", String(element === przycisk));
     });
-    mapa.fitBounds(warstwaWybranegoGatunku.getBounds(), {
-      padding: [35, 35],
-      maxZoom: obszary.length === 1 ? 8 : 7,
-    });
-    pokazSzczegoly(gatunek, obszary);
-    ustawStatus(
-      `Wyświetlono przykładowe strefy siedliskowe dla gatunku: ${gatunek.nazwa}.`,
-    );
+    odswiezWybranyGatunek();
   };
+
+  filtrySiedlisk.forEach((filtr) => {
+    filtr.addEventListener("change", () => {
+      if (filtr.checked) {
+        aktywneTypySiedlisk.add(filtr.dataset.typSiedliska);
+      } else {
+        aktywneTypySiedlisk.delete(filtr.dataset.typSiedliska);
+      }
+
+      if (wybranyGatunek) {
+        odswiezWybranyGatunek();
+      }
+    });
+  });
 
   const dodajGatunek = (gatunek) => {
     const element = document.createElement("li");
     const przycisk = utworzElement("button", "mapa-wybor");
     przycisk.type = "button";
+    przycisk.dataset.gatunekId = gatunek.id;
     przycisk.setAttribute("aria-pressed", "false");
-
-    const ikona = utworzElement("i", "bi bi-feather");
-    ikona.setAttribute("aria-hidden", "true");
     przycisk.setAttribute(
       "aria-label",
       `${gatunek.nazwa}, ${etykietyKategorii[gatunek.kategoria] || gatunek.kategoria}`,
     );
+    const ikona = utworzElement("i", "bi bi-feather");
+    ikona.setAttribute("aria-hidden", "true");
     przycisk.append(
       ikona,
       utworzElement("span", "mapa-wybor-nazwa", gatunek.nazwa),
@@ -271,7 +324,27 @@
       daneObszarow = obszary;
       gatunki.forEach(dodajGatunek);
       szczegolyElement.setAttribute("aria-busy", "false");
-      ustawStatus("Wybierz gatunek, aby zobaczyć jego przykładowe strefy siedliskowe.");
+
+      const gatunekZAdresu = new URLSearchParams(window.location.search).get(
+        "gatunek",
+      );
+      const gatunekDoWyboru = gatunki.find(
+        (gatunek) => gatunek.id === gatunekZAdresu,
+      );
+      if (gatunekDoWyboru) {
+        const przycisk = Array.from(
+          listaElement.querySelectorAll(".mapa-wybor"),
+        ).find(
+          (element) => element.dataset.gatunekId === gatunekDoWyboru.id,
+        );
+        if (przycisk) {
+          wybierzGatunek(gatunekDoWyboru, przycisk);
+        }
+      } else {
+        ustawStatus(
+          "Wybierz gatunek, aby zobaczyć jego przykładowe strefy siedliskowe.",
+        );
+      }
     } catch (blad) {
       console.error("Nie udało się wczytać danych mapy.", blad);
       ustawStatus(
