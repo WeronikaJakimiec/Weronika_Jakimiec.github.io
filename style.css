@@ -12,7 +12,7 @@ body {
     line-height: 1.6;
     color: #1f2a24;
     background-color: #f4f3ef;
-    background-image: url("images/t%C5%82o.jpg");
+    background-image: url("images/tlo-gatunki.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -255,6 +255,96 @@ main {
     font-weight: bold;
 }
 
+.gatunek-kategoria-wybor {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #244235;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: #8c9b8e;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+}
+
+.gatunek-kategoria-wybor:hover,
+.gatunek-kategoria-wybor:focus-visible {
+    text-decoration-color: currentColor;
+    text-decoration-style: solid;
+}
+
+.gatunek-kategoria-wybor:focus-visible,
+.gatunek-okno-zamknij:focus-visible {
+    outline: 3px solid #c9b082;
+    outline-offset: 3px;
+}
+
+.gatunek-kategoria-okno {
+    position: fixed;
+    inset: 0;
+    width: min(90vw, 640px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 12px;
+    background: #faf9f6;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 30%);
+    color: #1f2a24;
+}
+
+.gatunek-kategoria-okno[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 20px;
+}
+
+.gatunek-kategoria-okno::backdrop {
+    background: rgb(16 24 20 / 72%);
+}
+
+.gatunek-kategoria-okno img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: #edf2eb;
+    object-fit: contain;
+}
+
+.gatunek-kategoria-okno h2 {
+    margin: 0 36px 8px 0;
+}
+
+.gatunek-okno-lacinska {
+    color: #526056;
+    font-style: italic;
+}
+
+.gatunek-okno-zamknij {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #bfc9bf;
+    border-radius: 50%;
+    background: #fff;
+    color: #244235;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
 .section-box p:last-child {
     margin-bottom: 0;
 }
@@ -281,6 +371,16 @@ a {
 
 /* Kolumny i obrazy */
 
+.home-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(16px, 2vw, 24px);
+    width: min(1260px, 94%);
+    margin: 0 auto;
+    padding: clamp(18px, 3vw, 32px) 0;
+}
+
 .kolumna {
     flex: 1;
     min-width: 0;
@@ -292,14 +392,141 @@ a {
 .home-columns .kolumna {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    padding: clamp(16px, 1.8vw, 24px);
+    border: 1px solid #e1ded4;
+    box-shadow: 0 5px 18px rgb(31 42 36 / 7%);
 }
 
-.home-columns .podglad-kategorii,
+.home-columns .home-category-group,
 .home-columns .mini-galeria,
 .home-columns .zdjecie-siedliska {
-    margin-top: auto;
-    margin-bottom: auto;
-    padding-top: 18px;
+    margin: 18px 0 0;
+    padding-top: 0;
+}
+
+@media (max-width: 900px) {
+    .home-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .home-columns {
+        grid-template-columns: 1fr;
+        width: min(520px, calc(100% - 32px));
+        padding: 18px 0;
+    }
+}
+
+.home-category-note {
+    padding: 12px 14px;
+    border-left: 4px solid #c9b082;
+    border-radius: 6px;
+    background: #f0f2ed;
+}
+
+.home-category-note h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 4px;
+    color: #244235;
+    font-size: 1rem;
+}
+
+.home-category-note h3 i {
+    color: #66856f;
+}
+
+.home-category-note p {
+    margin: 0;
+    color: #526056;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.home-category-note a {
+    font-weight: bold;
+}
+
+.home-page-actions {
+    display: grid;
+    gap: 9px;
+    margin: 14px 0 18px;
+}
+
+.home-columns .home-page-actions {
+    margin-bottom: 0;
+}
+
+.home-page-action {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #cbd7cb;
+    border-radius: 8px;
+    background: #f1f5ef;
+    color: #244235;
+    text-decoration: none;
+}
+
+.home-page-action:focus-visible {
+    outline: 3px solid #c9b082;
+    outline-offset: 3px;
+}
+
+.home-page-action > i {
+    flex: 0 0 24px;
+    color: #355e4b;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.home-page-action > span {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.home-page-action strong {
+    font-size: 0.92rem;
+    line-height: 1.25;
+}
+
+.home-page-action small {
+    color: #526056;
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+.home-page-action-primary {
+    border-color: #355e4b;
+    background: #355e4b;
+    color: #fff;
+}
+
+.home-page-action-primary > i {
+    color: #f1d997;
+}
+
+.home-page-action-primary small {
+    color: #edf4ee;
+}
+
+@media (hover: hover) {
+    .home-page-action:hover {
+        border-color: #8c9b8e;
+        background: #e6eee5;
+        text-decoration: none;
+    }
+
+    .home-page-action-primary:hover {
+        border-color: #244235;
+        background: #244235;
+    }
 }
 
 .home-cta {
@@ -340,7 +567,7 @@ a {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 10px;
     list-style: none;
 }
 
@@ -374,7 +601,7 @@ a {
 .mini-galeria img {
     display: block;
     width: 100%;
-    height: 90px;
+    aspect-ratio: 4 / 3;
     border-radius: 5px;
     object-fit: cover;
 }
@@ -855,6 +1082,73 @@ a {
     color: #8b2929;
 }
 
+.przewodnik-szukanie {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.przewodnik-szukanie > label {
+    color: #344a3c;
+    font-size: 0.86rem;
+    font-weight: bold;
+}
+
+.przewodnik-autocomplete {
+    position: relative;
+    min-width: 0;
+}
+
+.przewodnik-sugestie {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 20;
+    display: grid;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 4px !important;
+    border: 1px solid #bfc9bf;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 8px 18px rgb(31 42 36 / 16%);
+    list-style: none !important;
+}
+
+.przewodnik-sugestie[hidden] {
+    display: none;
+}
+
+.przewodnik-sugestie li::before {
+    content: none;
+    margin: 0;
+}
+
+.przewodnik-sugestia {
+    display: grid;
+    gap: 1px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    color: #244235;
+    cursor: pointer;
+}
+
+.przewodnik-sugestia[aria-selected="true"],
+.przewodnik-sugestia:hover {
+    background: #edf2eb;
+}
+
+.przewodnik-sugestia-nazwa {
+    font-weight: bold;
+}
+
+.przewodnik-sugestia-lacinska {
+    color: #66736a;
+    font-size: 0.78rem;
+    font-style: italic;
+}
+
 .przewodnik-filtry {
     display: grid;
     grid-template-columns: minmax(180px, 1.4fr) minmax(145px, 1fr) minmax(170px, 1.2fr) auto;
@@ -1095,6 +1389,53 @@ a {
     font-weight: bold;
 }
 
+.przewodnik-opis,
+.przewodnik-taksonomia {
+    margin: 0 0 14px;
+    padding: 14px;
+    border: 1px solid #e7e2d7;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.przewodnik-opis h4,
+.przewodnik-taksonomia h4 {
+    margin: 0 0 8px;
+    color: #244235;
+    font-size: 0.98rem;
+}
+
+.przewodnik-opis p {
+    margin: 0 !important;
+    line-height: 1.55;
+}
+
+.przewodnik-taksonomia-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 0;
+}
+
+.przewodnik-taksonomia-wiersz {
+    min-width: 0;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: #f5f6f2;
+}
+
+.przewodnik-taksonomia-wiersz dt {
+    color: #68756c;
+    font-size: 0.76rem;
+}
+
+.przewodnik-taksonomia-wiersz dd {
+    margin: 2px 0 0;
+    color: #244235;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
 .przewodnik-kategoria-grupa {
     display: flex;
     align-items: center;
@@ -1171,24 +1512,71 @@ a {
     margin: 0;
 }
 
-.przewodnik-zrodlo {
-    margin: 14px 0 6px !important;
-    color: #526056;
-    font-size: 0.88rem;
-}
-
-.przewodnik-mapa-link {
-    display: inline-flex;
+.przewodnik-odnosnik {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
     align-items: center;
-    gap: 6px;
-    margin: 0 0 4px;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 11px 12px;
+    border: 1px solid #cbd7cb;
+    border-radius: 8px;
+    background: #f1f5ef;
+    box-shadow: 0 2px 6px rgb(31 42 36 / 5%);
     color: #244235;
-    font-weight: bold;
+    text-decoration: none;
 }
 
-.przewodnik-mapa-link::before {
-    content: "\f3e8";
-    font-family: "bootstrap-icons";
+.przewodnik-odnosnik:focus-visible {
+    outline: 3px solid #c9b082;
+    outline-offset: 3px;
+}
+
+.przewodnik-odnosnik > i {
+    flex: 0 0 auto;
+    color: #355e4b;
+    font-size: 1.2rem;
+}
+
+.przewodnik-odnosnik-tresc {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.przewodnik-odnosnik-tresc strong {
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.przewodnik-odnosnik-tresc span {
+    color: #526056;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.przewodnik-odnosnik-mapa {
+    border-color: #355e4b;
+    background: #355e4b;
+    color: #fff;
+}
+
+.przewodnik-odnosnik-mapa > i {
+    color: #f1d997;
+}
+
+.przewodnik-odnosnik-mapa .przewodnik-odnosnik-tresc span {
+    color: #edf4ee;
+}
+
+@media (hover: hover) {
+    .przewodnik-odnosnik-mapa:hover {
+        border-color: #244235;
+        background: #244235;
+    }
 }
 
 .pogoda-panel {
@@ -1340,12 +1728,69 @@ a {
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 5px;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.25s ease;
 }
 
-.galeria-zwierzat figure:first-child img {
-    object-position: center 25%;
+.galeria-rozwin {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    cursor: zoom-in;
+    line-height: 0;
+}
+
+.galeria-rozwin:focus-visible {
+    outline: 3px solid #244235;
+    outline-offset: 3px;
+}
+
+.galeria-powiekszenie {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 24px;
+    border: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    overflow: hidden;
+    background: rgb(16 24 20 / 94%);
+    color: #fff;
+    cursor: zoom-out;
+}
+
+.galeria-powiekszenie[open] {
+    display: flex;
+}
+
+.galeria-powiekszenie img {
+    width: min(94vw, 1400px);
+    height: min(82vh, 900px);
+    height: min(82dvh, 900px);
+    border-radius: 5px;
+    object-fit: contain;
+}
+
+.galeria-powiekszenie p {
+    margin: 0;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+}
+
+.galeria-powiekszenie::backdrop {
+    background: rgb(16 24 20 / 94%);
 }
 
 @keyframes pojawienie-karty {
@@ -1617,6 +2062,16 @@ footer {
     .przewodnik-lista,
     .pogoda-prognoza {
         grid-template-columns: 1fr;
+    }
+
+    .gatunek-kategoria-okno[open] {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .gatunek-kategoria-okno img {
+        max-height: 28vh;
     }
 
     .przewodnik-filtry {

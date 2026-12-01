@@ -79,7 +79,8 @@
         <p>
           Galeria przesuwa się powoli. Przewijanie przyciskami, dotykiem lub
           touchpadem wstrzyma ją na chwilę. Możesz też zatrzymać ją przyciskiem
-          „Pauza”. Nazwy zwierząt są widoczne nad zdjęciami.
+          „Pauza”. Kliknij zdjęcie, aby je powiększyć; kliknij dowolne miejsce,
+          albo naciśnij Escape, aby je zamknąć.
         </p>
         <div class="galeria-przyciski">
           <button
@@ -277,7 +278,44 @@
         </div>
       </section>
 
+      <dialog
+        class="galeria-powiekszenie"
+        id="galeria-powiekszenie"
+        aria-labelledby="galeria-powiekszenie-podpis"
+      >
+        <img alt="" />
+        <p id="galeria-powiekszenie-podpis"></p>
+      </dialog>
+
+      <p class="kategorie-gatunkow-instrukcja">
+        Kliknij nazwę gatunku, aby zobaczyć jego zdjęcie i krótkie informacje.
+      </p>
       <div id="kategorie-gatunkow" aria-live="polite"></div>
+      <dialog
+        class="gatunek-kategoria-okno"
+        id="gatunek-kategoria-okno"
+        aria-labelledby="gatunek-okno-nazwa"
+        aria-describedby="gatunek-okno-opis"
+      >
+        <button
+          class="gatunek-okno-zamknij"
+          id="gatunek-okno-zamknij"
+          type="button"
+          aria-label="Zamknij informacje o gatunku"
+        >
+          &times;
+        </button>
+        <img id="gatunek-okno-obraz" alt="" />
+        <div>
+          <h2 id="gatunek-okno-nazwa"></h2>
+          <p class="gatunek-okno-lacinska" id="gatunek-okno-lacinska"></p>
+          <p>
+            Kategoria:
+            <strong id="gatunek-okno-kategoria"></strong>
+          </p>
+          <p id="gatunek-okno-opis"></p>
+        </div>
+      </dialog>
 
       <section class="section-box">
         <h2>Co oznaczają te skróty?</h2>
@@ -303,8 +341,8 @@
         </div>
 
         <div class="przyciski">
-          <button id="dol" type="button">Przewiń listę w dół</button>
-          <button id="gora" type="button">Przewiń listę na górę</button>
+          <button id="dol" type="button">Przewiń na sam dół listy</button>
+          <button id="gora" type="button">Przewiń na samą górę listy</button>
         </div>
       </section>
 
@@ -329,15 +367,28 @@
           role="search"
           aria-label="Wyszukiwanie i filtrowanie gatunków"
         >
-          <label>
-            Szukaj gatunku
-            <input
-              id="gatunek-szukaj"
-              type="search"
-              placeholder="Np. żubr lub Bison"
-              autocomplete="off"
-            />
-          </label>
+          <div class="przewodnik-szukanie">
+            <label for="gatunek-szukaj">Szukaj gatunku</label>
+            <div class="przewodnik-autocomplete">
+              <input
+                id="gatunek-szukaj"
+                type="search"
+                placeholder="Np. żubr lub wilk"
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="gatunek-sugestie"
+              />
+              <ul
+                class="przewodnik-sugestie"
+                id="gatunek-sugestie"
+                role="listbox"
+                aria-label="Podpowiedzi gatunków"
+                hidden
+              ></ul>
+            </div>
+          </div>
           <label>
             Grupa zwierząt
             <select id="gatunek-grupa">
@@ -422,8 +473,8 @@
       const przyciskGora = document.querySelector("#gora");
 
       przyciskDol.addEventListener("click", () => {
-        lista.scrollBy({
-          top: lista.clientHeight,
+        lista.scrollTo({
+          top: lista.scrollHeight,
           behavior: "smooth",
         });
       });
@@ -439,6 +490,11 @@
       const przyciskWstecz = document.querySelector("#galeria-wstecz");
       const przyciskDalej = document.querySelector("#galeria-dalej");
       const przyciskAuto = document.querySelector("#galeria-auto-toggle");
+      const podgladGalerii = document.querySelector("#galeria-powiekszenie");
+      const obrazPodgladu = podgladGalerii.querySelector("img");
+      const podpisPodgladu = document.querySelector(
+        "#galeria-powiekszenie-podpis",
+      );
       const sekcjaGalerii = galeria.closest(".galeria-sekcja");
       const preferujeOgraniczonyRuch = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -449,6 +505,7 @@
       let timerWznowienia;
       let pauzaReczna = false;
       let wskaznikWcisniety = false;
+      let przyciskOtwierajacy;
 
       const aktualizujPrzyciskiGalerii = () => {
         const maksymalnePrzewiniecie =
@@ -484,7 +541,8 @@
           pauzaReczna ||
           preferujeOgraniczonyRuch.matches ||
           document.hidden ||
-          wskaznikWcisniety
+          wskaznikWcisniety ||
+          podgladGalerii.open
         ) {
           return;
         }
@@ -509,7 +567,8 @@
           pauzaReczna ||
           preferujeOgraniczonyRuch.matches ||
           document.hidden ||
-          wskaznikWcisniety
+          wskaznikWcisniety ||
+          podgladGalerii.open
         ) {
           return;
         }
@@ -533,10 +592,56 @@
       };
 
       const zarejestrujAktywnosc = () => {
-        if (!pauzaReczna && !preferujeOgraniczonyRuch.matches) {
+        if (
+          !pauzaReczna &&
+          !preferujeOgraniczonyRuch.matches &&
+          !podgladGalerii.open
+        ) {
           wznowPoBezczynnosci();
         }
       };
+
+      galeria.querySelectorAll("figure").forEach((figura) => {
+        const obraz = figura.querySelector("img");
+        const przycisk = document.createElement("button");
+        przycisk.type = "button";
+        przycisk.className = "galeria-rozwin";
+        przycisk.setAttribute(
+          "aria-label",
+          `Powiększ zdjęcie: ${obraz.alt}`,
+        );
+        obraz.replaceWith(przycisk);
+        przycisk.append(obraz);
+        przycisk.addEventListener("click", () => {
+          przyciskOtwierajacy = przycisk;
+          obrazPodgladu.src = obraz.currentSrc || obraz.src;
+          obrazPodgladu.alt = obraz.alt;
+          podpisPodgladu.textContent =
+            figura.querySelector("figcaption").textContent;
+          wyczyscTimery();
+          document.body.classList.add("no-scroll");
+          podgladGalerii.showModal();
+        });
+      });
+
+      podgladGalerii.addEventListener("click", () => {
+        podgladGalerii.close();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && podgladGalerii.open) {
+          event.preventDefault();
+          podgladGalerii.close();
+        }
+      });
+      podgladGalerii.addEventListener("close", () => {
+        obrazPodgladu.removeAttribute("src");
+        obrazPodgladu.alt = "";
+        podpisPodgladu.textContent = "";
+        document.body.classList.remove("no-scroll");
+        przyciskOtwierajacy?.focus();
+        przyciskOtwierajacy = undefined;
+        zarejestrujAktywnosc();
+      });
 
       const aktualizujPrzyciskAuto = () => {
         przyciskAuto.disabled = preferujeOgraniczonyRuch.matches;
