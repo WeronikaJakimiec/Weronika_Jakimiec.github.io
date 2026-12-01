@@ -255,7 +255,20 @@ main {
     font-weight: bold;
 }
 
+#kategorie-gatunkow .section-box li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+#kategorie-gatunkow .section-box li::before {
+    flex: 0 0 auto;
+    margin-right: 0;
+}
+
 .gatunek-kategoria-wybor {
+    min-width: 0;
+    flex: 1;
     padding: 0;
     border: 0;
     background: transparent;
