@@ -31,6 +31,38 @@
     currentYear.textContent = String(new Date().getFullYear());
   }
 
+  const topButton = document.createElement("button");
+  topButton.className = "przycisk-do-gory";
+  topButton.type = "button";
+  topButton.setAttribute("aria-label", "Wróć na górę strony");
+  topButton.title = "Wróć na górę";
+  topButton.hidden = true;
+  topButton.innerHTML = `
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <ellipse cx="11" cy="17" rx="4" ry="5" />
+      <ellipse cx="21" cy="10" rx="4" ry="5" />
+      <ellipse cx="32" cy="11" rx="4" ry="5" />
+      <ellipse cx="40" cy="19" rx="4" ry="5" />
+      <path d="M24 20c-5.8 0-13 7.4-13 13.2 0 4.1 3.2 6.8 7.1 5.2 3.9-1.6 7.9-1.6 11.8 0 3.9 1.6 7.1-1.1 7.1-5.2C37 27.4 29.8 20 24 20Z" />
+    </svg>
+  `;
+  document.body.append(topButton);
+
+  const updateTopButton = () => {
+    topButton.hidden = window.scrollY < 320;
+  };
+
+  window.addEventListener("scroll", updateTopButton, { passive: true });
+  updateTopButton();
+
+  topButton.addEventListener("click", () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
   const modal = document.querySelector("#modal");
   const openButton = document.querySelector("#openModal");
   const closeButton = document.querySelector("#closeModal");

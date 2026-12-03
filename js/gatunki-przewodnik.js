@@ -688,8 +688,8 @@
       .replace(/ł/g, "l");
 
   const pasujeDoWyszukiwania = (gatunek, zapytanie) =>
-    normalizujTekst(gatunek.nazwa).startsWith(zapytanie) ||
-    normalizujTekst(gatunek.nazwaLacinska).startsWith(zapytanie);
+    normalizujTekst(gatunek.nazwa).includes(zapytanie) ||
+    normalizujTekst(gatunek.nazwaLacinska).includes(zapytanie);
 
   const utworzPrzyciskGatunku = (gatunek) => {
     const element = document.createElement("li");
@@ -721,20 +721,27 @@
     return element;
   };
 
-  const filtrujListe = () => {
-    const zapytanie = normalizujTekst(szukajElement.value.trim());
+  const pobierzPasujaceGatunki = (gatunki, zapytanie) => {
     const wybranaGrupa = grupaElement.value;
     const wybranaKategoria = kategoriaElement.value;
-    const widoczneGatunki = wszystkieGatunki.filter((gatunek) => {
+
+    return gatunki.filter((gatunek) => {
       const pasujeDoNazwy =
-        !zapytanie ||
-        pasujeDoWyszukiwania(gatunek, zapytanie);
+        !zapytanie || pasujeDoWyszukiwania(gatunek, zapytanie);
       return (
         pasujeDoNazwy &&
         (!wybranaGrupa || gatunek.grupa === wybranaGrupa) &&
         (!wybranaKategoria || gatunek.kategoria === wybranaKategoria)
       );
     });
+  };
+
+  const filtrujListe = () => {
+    const zapytanie = normalizujTekst(szukajElement.value.trim());
+    const widoczneGatunki = pobierzPasujaceGatunki(
+      wszystkieGatunki,
+      zapytanie,
+    );
 
     listaElement.replaceChildren(
       ...widoczneGatunki.map(utworzPrzyciskGatunku),
@@ -784,8 +791,6 @@
 
   const wybierzSugestie = (gatunek) => {
     szukajElement.value = gatunek.nazwa;
-    grupaElement.value = "";
-    kategoriaElement.value = "";
     zamknijSugestie();
     filtrujListe();
 
@@ -808,8 +813,7 @@
     const zapytanie = normalizujTekst(szukajElement.value.trim());
     aktualneSugestie =
       zapytanie.length >= 1
-        ? wszystkieGatunki
-            .filter((gatunek) => pasujeDoWyszukiwania(gatunek, zapytanie))
+        ? pobierzPasujaceGatunki(wszystkieGatunki, zapytanie)
             .slice(0, 8)
         : [];
     indeksAktywnejSugestii = -1;
@@ -882,8 +886,12 @@
     window.setTimeout(zamknijSugestie, 100);
   });
 
-  grupaElement.addEventListener("change", filtrujListe);
-  kategoriaElement.addEventListener("change", filtrujListe);
+  const aktualizujFiltrowanie = () => {
+    filtrujListe();
+    pokazSugestie();
+  };
+  grupaElement.addEventListener("change", aktualizujFiltrowanie);
+  kategoriaElement.addEventListener("change", aktualizujFiltrowanie);
   resetElement.addEventListener("click", () => {
     szukajElement.value = "";
     grupaElement.value = "";

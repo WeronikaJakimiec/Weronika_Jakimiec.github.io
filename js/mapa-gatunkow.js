@@ -11,9 +11,66 @@
   const typySiedlisk = {
     mokradla: { etykieta: "Mokradła", kolor: "#3d8790", ikona: "bi-water" },
     lasy: { etykieta: "Lasy", kolor: "#477650", ikona: "bi-tree-fill" },
-    gory: { etykieta: "Góry", kolor: "#a77a3b", ikona: "bi-compass-fill" },
+    gory: {
+      etykieta: "Góry",
+      kolor: "#a77a3b",
+      rysunek: [
+        {
+          d: "M2 20 8.5 7l4 7.2 3-5.2L22 20H2Z",
+          fill: "currentColor",
+        },
+        {
+          d: "m6.9 10.1 1.6-3.1 1.8 3.4-1.1-.7-.8.9-.8-.5Z",
+          fill: "var(--kolor-markera)",
+        },
+        {
+          d: "m13.8 12 1.7-3 1.5 2.6-1.1-.4-.7.9-.6-.4Z",
+          fill: "var(--kolor-markera)",
+        },
+      ],
+    },
     wybrzeze: { etykieta: "Wybrzeże", kolor: "#347a9b", ikona: "bi-water" },
-    rolnicze: { etykieta: "Krajobraz rolniczy", kolor: "#82973e", ikona: "bi-flower1" },
+    rolnicze: {
+      etykieta: "Krajobraz rolniczy",
+      kolor: "#82973e",
+      rysunek: [
+        {
+          d: "M12 21V3",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linecap": "round",
+        },
+        {
+          d: "M12 9C9.2 9 7.5 7.2 7.5 4.5 10.1 4.7 12 6.2 12 9Z",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linejoin": "round",
+        },
+        {
+          d: "M12 13C14.8 13 16.5 11.2 16.5 8.5 13.9 8.7 12 10.2 12 13Z",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linejoin": "round",
+        },
+        {
+          d: "M12 17C9.2 17 7.5 15.2 7.5 12.5 10.1 12.7 12 14.2 12 17Z",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linejoin": "round",
+        },
+        {
+          d: "M12 21C14.8 21 16.5 19.2 16.5 16.5 13.9 16.7 12 18.2 12 21Z",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.7",
+          "stroke-linejoin": "round",
+        },
+      ],
+    },
     skaly: { etykieta: "Tereny otwarte i skaliste", kolor: "#ac6f47", ikona: "bi-brightness-high" },
     rzeki: { etykieta: "Rzeki i doliny", kolor: "#4d83b4", ikona: "bi-water" },
   };
@@ -24,7 +81,10 @@
     NT: "Bliski zagrożenia",
   };
   const mapa = L.map(mapaElement, {
-    scrollWheelZoom: false,
+    scrollWheelZoom: true,
+    zoomSnap: 0.5,
+    zoomDelta: 0.5,
+    wheelPxPerZoomLevel: 240,
     minZoom: 5,
     maxZoom: 12,
   }).setView([52, 19], 6);
@@ -39,6 +99,8 @@
 
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
+    updateWhenIdle: true,
+    updateWhenZooming: false,
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(mapa);
@@ -83,10 +145,46 @@
     return {
       color: "#18382b",
       fillColor: kolor,
-      weight: 2,
+      weight: 2.5,
       opacity: 0.95,
-      fillOpacity: 0.4,
+      fillOpacity: 0.28,
     };
+  };
+
+  const utworzIkoneMarkera = (typ) => {
+    const konfiguracja = typySiedlisk[typ];
+    const znacznik = document.createElement("span");
+    znacznik.className = "mapa-marker";
+    znacznik.style.setProperty("--kolor-markera", konfiguracja.kolor);
+
+    if (konfiguracja.rysunek) {
+      const przestrzenSvg = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(przestrzenSvg, "svg");
+      svg.classList.add("mapa-marker-svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      konfiguracja.rysunek.forEach((atrybuty) => {
+        const sciezka = document.createElementNS(przestrzenSvg, "path");
+        Object.entries(atrybuty).forEach(([atrybut, wartosc]) => {
+          sciezka.setAttribute(atrybut, wartosc);
+        });
+        svg.append(sciezka);
+      });
+      znacznik.append(svg);
+    } else {
+      const ikona = document.createElement("i");
+      ikona.className = `bi ${konfiguracja.ikona}`;
+      ikona.setAttribute("aria-hidden", "true");
+      znacznik.append(ikona);
+    }
+
+    return L.divIcon({
+      className: "mapa-marker-kontener",
+      html: znacznik,
+      iconSize: [38, 38],
+      iconAnchor: [19, 19],
+      popupAnchor: [0, -19],
+    });
   };
 
   const utworzPopup = (feature) => {
@@ -184,10 +282,11 @@
     }
 
     if (obszary.length > 0) {
-      warstwaWybranegoGatunku = L.geoJSON(
+      const warstwaObszarow = L.geoJSON(
         { type: "FeatureCollection", features: obszary },
         {
           style: stylObszaru,
+          smoothFactor: 0.4,
           onEachFeature: (feature, warstwa) => {
             warstwa.on("click", (zdarzenie) => {
               mapa.openPopup(
@@ -198,7 +297,20 @@
             });
           },
         },
-      ).addTo(mapa);
+      );
+      const markery = obszary.map((feature) => {
+        const pozycja = L.geoJSON(feature).getBounds().getCenter();
+        return L.marker(pozycja, {
+          icon: utworzIkoneMarkera(feature.properties.typ),
+          title: feature.properties.nazwa,
+          alt: `Orientacyjny środek strefy: ${feature.properties.nazwa}`,
+          riseOnHover: true,
+        }).bindPopup(utworzPopup(feature));
+      });
+      warstwaWybranegoGatunku = L.featureGroup([
+        warstwaObszarow,
+        ...markery,
+      ]).addTo(mapa);
       mapa.fitBounds(warstwaWybranegoGatunku.getBounds(), {
         padding: [35, 35],
         maxZoom: obszary.length === 1 ? 8 : 7,
@@ -328,9 +440,10 @@
       const gatunekZAdresu = new URLSearchParams(window.location.search).get(
         "gatunek",
       );
-      const gatunekDoWyboru = gatunki.find(
-        (gatunek) => gatunek.id === gatunekZAdresu,
-      );
+      const gatunekDoWyboru =
+        gatunekZAdresu === null
+          ? gatunki[0]
+          : gatunki.find((gatunek) => gatunek.id === gatunekZAdresu);
       if (gatunekDoWyboru) {
         const przycisk = Array.from(
           listaElement.querySelectorAll(".mapa-wybor"),

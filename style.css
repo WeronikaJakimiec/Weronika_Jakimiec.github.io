@@ -116,10 +116,6 @@ nav ul {
     justify-content: center;
 }
 
-nav li {
-    float: left;
-}
-
 nav a {
     display: block;
     padding: 12px 18px;
@@ -211,6 +207,11 @@ main {
     padding-right: 10%;
     padding-top: 20px;
     padding-bottom: 20px;
+}
+
+.home-main {
+    display: block;
+    padding: 0;
 }
 
 .sections {
@@ -576,7 +577,7 @@ a {
 }
 
 .kolumna h2 {
-    margin-bottom: 15PX;
+    margin-bottom: 15px;
 }
 
 .kolumna img {
@@ -658,6 +659,18 @@ a {
     margin: 0 auto;
 }
 
+.ochrona-wykres {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    margin: 18px 0 8px;
+}
+
+.ochrona-wykres-uwaga {
+    color: #526056;
+    font-size: 0.9rem;
+}
+
 .ochrona-lista .section-box {
     margin: 0;
     padding: 18px 8px;
@@ -671,10 +684,13 @@ a {
     border-bottom: 0;
 }
 
-.ochrona-lista .section-box h2 {
+.ochrona-lista .section-box h3 {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin: 0 0 0.83em;
+    color: #244235;
+    font-size: 1.5em;
 }
 
 .ochrona-ikona {
@@ -943,6 +959,30 @@ a {
     border-radius: 12px;
     background: #e7ece8;
     box-shadow: 0 10px 28px rgb(31 42 36 / 12%);
+}
+
+.mapa-marker-kontener {
+    border: 0;
+    background: transparent;
+}
+
+.mapa-marker {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--kolor-markera);
+    box-shadow: 0 2px 7px rgb(0 0 0 / 35%);
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.mapa-marker-svg {
+    width: 21px;
+    height: 21px;
+    color: #fff;
 }
 
 .mapa-szczegoly {
@@ -1809,6 +1849,43 @@ a {
     color: #edf4ee;
 }
 
+.przycisk-do-gory {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border: 3px solid #f1d997;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #355e4b, #182e24);
+    box-shadow: 0 5px 16px rgb(0 0 0 / 32%);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.przycisk-do-gory[hidden] {
+    display: none;
+}
+
+.przycisk-do-gory svg {
+    width: 36px;
+    height: 36px;
+    fill: #f1d997;
+}
+
+.przycisk-do-gory:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 38%);
+}
+
+.przycisk-do-gory:focus-visible {
+    outline: 3px solid #244235;
+    outline-offset: 4px;
+}
+
 @media (hover: hover) {
     .przewodnik-odnosnik-mapa:hover {
         border-color: #244235;
@@ -2235,7 +2312,7 @@ footer {
     }
 
     .section-box {
-        margin-bottom: 0;
+        margin-bottom: 16px;
     }
 
     .header-container {
@@ -2379,6 +2456,10 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .przycisk-do-gory {
+        transition: none;
+    }
+
     .galeria-zwierzat {
         scroll-behavior: auto;
     }
