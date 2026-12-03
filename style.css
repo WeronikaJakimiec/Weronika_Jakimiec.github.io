@@ -1675,10 +1675,37 @@ a {
 
 .przewodnik-szczegoly-glowa {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 12px;
+}
+
+.przewodnik-szczegoly-zdjecie-przycisk {
+    flex: 0 0 112px;
+    width: 112px;
+    aspect-ratio: 4 / 3;
+    margin-left: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e1ded4;
+    border-radius: 8px;
+    background: #edf2eb;
+    box-shadow: 0 2px 8px rgb(31 42 36 / 10%);
+    cursor: zoom-in;
+}
+
+.przewodnik-szczegoly-zdjecie {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.przewodnik-szczegoly-zdjecie-przycisk:focus-visible {
+    outline: 3px solid #c9b082;
+    outline-offset: 3px;
 }
 
 .przewodnik-szczegoly-glowa h3 {

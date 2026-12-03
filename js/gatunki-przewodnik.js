@@ -267,7 +267,7 @@
       const opis = utworzElement(
         "p",
         "",
-        `${kod} oznacza kategorię „${kategoria.nazwa}” w zastosowanym źródle.`,
+        `${kod} oznacza kategorię „${kategoria.nazwa}”.`,
       );
       const lista = utworzElement("ul", "");
 
@@ -580,6 +580,28 @@
       ),
     );
     glowa.append(tytul, kategoriaBlok);
+    const obraz = obrazyGalerii.get(gatunek.nazwa);
+    if (obraz) {
+      const przyciskMiniatury = utworzElement(
+        "button",
+        "przewodnik-szczegoly-zdjecie-przycisk",
+      );
+      przyciskMiniatury.type = "button";
+      przyciskMiniatury.setAttribute(
+        "aria-label",
+        `Powiększ zdjęcie: ${gatunek.nazwa}`,
+      );
+      przyciskMiniatury.dataset.podpis = gatunek.nazwa;
+      const miniatura = utworzElement(
+        "img",
+        "przewodnik-szczegoly-zdjecie",
+      );
+      miniatura.src = obraz.currentSrc || obraz.src;
+      miniatura.alt = obraz.alt || gatunek.nazwa;
+      miniatura.decoding = "async";
+      przyciskMiniatury.append(miniatura);
+      glowa.append(przyciskMiniatury);
+    }
     szczegolyElement.append(glowa);
 
     szczegolyElement.append(

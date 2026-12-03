@@ -154,6 +154,16 @@ const wznowPoOpuszczeniuGalerii = () => {
   zaplanujAutomatycznePrzewijanie();
 };
 
+const otworzPodgladGalerii = (obraz, podpis, przycisk) => {
+  przyciskOtwierajacy = przycisk;
+  obrazPodgladu.src = obraz.currentSrc || obraz.src;
+  obrazPodgladu.alt = obraz.alt;
+  podpisPodgladu.textContent = podpis;
+  wyczyscTimery();
+  document.body.classList.add("no-scroll");
+  podgladGalerii.showModal();
+};
+
 galeria.querySelectorAll("figure").forEach((figura) => {
   const obraz = figura.querySelector("img");
   const przycisk = document.createElement("button");
@@ -163,15 +173,31 @@ galeria.querySelectorAll("figure").forEach((figura) => {
   obraz.replaceWith(przycisk);
   przycisk.append(obraz);
   przycisk.addEventListener("click", () => {
-    przyciskOtwierajacy = przycisk;
-    obrazPodgladu.src = obraz.currentSrc || obraz.src;
-    obrazPodgladu.alt = obraz.alt;
-    podpisPodgladu.textContent =
-      figura.querySelector("figcaption").textContent;
-    wyczyscTimery();
-    document.body.classList.add("no-scroll");
-    podgladGalerii.showModal();
+    otworzPodgladGalerii(
+      obraz,
+      figura.querySelector("figcaption").textContent,
+      przycisk,
+    );
   });
+});
+
+document.addEventListener("click", (event) => {
+  const przycisk =
+    event.target instanceof Element
+      ? event.target.closest(".przewodnik-szczegoly-zdjecie-przycisk")
+      : null;
+  if (!przycisk) {
+    return;
+  }
+
+  const obraz = przycisk.querySelector("img");
+  if (obraz) {
+    otworzPodgladGalerii(
+      obraz,
+      przycisk.dataset.podpis || obraz.alt,
+      przycisk,
+    );
+  }
 });
 
 podgladGalerii.addEventListener("click", () => {
