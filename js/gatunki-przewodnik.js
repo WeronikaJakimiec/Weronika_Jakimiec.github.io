@@ -182,13 +182,18 @@
 
   const pokazOknoGatunku = (gatunek) => {
     const obraz = obrazyGalerii.get(gatunek.nazwa);
-    if (!obraz) {
-      console.error(`Nie znaleziono zdjęcia dla gatunku: ${gatunek.nazwa}.`);
-      return;
+    if (obraz) {
+      obrazOknaGatunkuElement.src = obraz.currentSrc || obraz.src;
+      obrazOknaGatunkuElement.alt = obraz.alt;
+      obrazOknaGatunkuElement.hidden = false;
+      oknoGatunkuElement.classList.remove("bez-zdjecia");
+    } else {
+      obrazOknaGatunkuElement.removeAttribute("src");
+      obrazOknaGatunkuElement.alt = "";
+      obrazOknaGatunkuElement.hidden = true;
+      oknoGatunkuElement.classList.add("bez-zdjecia");
     }
 
-    obrazOknaGatunkuElement.src = obraz.currentSrc || obraz.src;
-    obrazOknaGatunkuElement.alt = obraz.alt;
     nazwaOknaGatunkuElement.textContent = gatunek.nazwa;
     nazwaLacinskaOknaGatunkuElement.textContent = gatunek.nazwaLacinska;
     kategoriaOknaGatunkuElement.textContent = `${gatunek.kategoria} — ${kategorie[gatunek.kategoria].nazwa}`;
@@ -289,13 +294,18 @@
 
     kategorieElement.replaceChildren(...sekcje);
     pelnaListaElement.replaceChildren(
-      ...gatunki.map((gatunek) =>
-        utworzElement(
-          "li",
-          "",
+      ...gatunki.map((gatunek) => {
+        const element = utworzElement("li", "");
+        const przycisk = utworzElement(
+          "button",
+          "gatunek-kategoria-wybor",
           `${gatunek.nazwa} (${gatunek.kategoria})`,
-        ),
-      ),
+        );
+        przycisk.type = "button";
+        przycisk.addEventListener("click", () => pokazOknoGatunku(gatunek));
+        element.append(przycisk);
+        return element;
+      }),
     );
   };
 

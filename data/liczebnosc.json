@@ -1,0 +1,167 @@
+[
+  {
+    "id": "gluszec",
+    "wartosc": 274,
+    "opisWartosci": "243–305",
+    "jednostka": "tokujących samców",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/gluszec/"
+  },
+  {
+    "id": "kraska",
+    "wartosc": 10,
+    "opisWartosci": "4–16",
+    "jednostka": "par lęgowych",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/kraska/"
+  },
+  {
+    "id": "cietrzew",
+    "wartosc": 140,
+    "opisWartosci": "130–150",
+    "jednostka": "tokujących samców",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/cietrzew/"
+  },
+  {
+    "id": "orzel-przedni",
+    "wartosc": 32,
+    "opisWartosci": "30–34",
+    "jednostka": "par lęgowych",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/orzel-przedni/"
+  },
+  {
+    "id": "wodniczka",
+    "wartosc": 3000,
+    "opisWartosci": "ok. 2550–3450",
+    "jednostka": "śpiewających samców",
+    "rok": null,
+    "zrodlo": "OTOP — szacunek pochodny",
+    "url": "https://otop.org.pl/naszeprojekty/chronimy/wodniczka/"
+  },
+  {
+    "id": "zubr",
+    "wartosc": 3060,
+    "opisWartosci": "3060 (w tym 2855 na wolności)",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Księga Rodowodowa Żubrów",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/zubr/"
+  },
+  {
+    "id": "niedzwiedz-brunatny",
+    "wartosc": 100,
+    "opisWartosci": "co najmniej 100",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/niedzwiedz-brunatny/"
+  },
+  {
+    "id": "wilk",
+    "wartosc": 2325,
+    "opisWartosci": "1830–2820",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/wilk/"
+  },
+  {
+    "id": "rys",
+    "wartosc": 235,
+    "opisWartosci": "210–260",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/rys/"
+  },
+  {
+    "id": "morswin",
+    "wartosc": 43,
+    "opisWartosci": "ok. 43",
+    "jednostka": "osobników w polskich wodach (ok. 490 w Bałtyku Właściwym)",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/morswin/"
+  },
+  {
+    "id": "sokol-wedrowny",
+    "wartosc": 64,
+    "opisWartosci": "49–79",
+    "jednostka": "par lęgowych",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/sokol-wedrowny/"
+  },
+  {
+    "id": "waz-eskulapa",
+    "wartosc": 350,
+    "opisWartosci": "200–500",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/waz-eskulapa/"
+  },
+  {
+    "id": "zbik",
+    "wartosc": 155,
+    "opisWartosci": "co najmniej ok. 155",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/zbik/"
+  },
+  {
+    "id": "zolw-blotny",
+    "wartosc": 3850,
+    "opisWartosci": "3700–4000",
+    "jednostka": "osobników",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 17; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-zwierzat/zolw-blotny/"
+  },
+  {
+    "id": "gniewosz-plamisty",
+    "wartosc": 3000,
+    "opisWartosci": "ok. 1000–5000",
+    "jednostka": "osobników",
+    "rok": null,
+    "typSzacunku": "wlasny",
+    "zrodlo": "Szacunek edukacyjny — własny",
+    "url": "https://www.iop.krakow.pl/artykuly_1_548.html?wydawnictwo_id=127"
+  },
+  {
+    "id": "piekielnica",
+    "wartosc": 12500,
+    "opisWartosci": "ok. 5000–20 000",
+    "jednostka": "osobników",
+    "rok": null,
+    "typSzacunku": "wlasny",
+    "zrodlo": "Szacunek edukacyjny — własny",
+    "url": "https://www.iop.krakow.pl/artykuly_1_548.html?wydawnictwo_id=127"
+  },
+  {
+    "id": "puchacz",
+    "wartosc": 175,
+    "opisWartosci": "140–210",
+    "jednostka": "par lęgowych",
+    "rok": 2024,
+    "zrodlo": "Raport Polski do KE (2019–2024), art. 12; cyt. EkoOrdynacja",
+    "url": "https://ekoordynacja.pl/atlas-ptakow/puchacz/"
+  },
+  {
+    "id": "nocek-lydkowlosy",
+    "wartosc": 1250,
+    "opisWartosci": "ok. 500–2000",
+    "jednostka": "osobników",
+    "rok": null,
+    "typSzacunku": "wlasny",
+    "zrodlo": "Szacunek edukacyjny — własny",
+    "url": "https://www.iop.krakow.pl/artykuly_1_548.html?wydawnictwo_id=127"
+  }
+]

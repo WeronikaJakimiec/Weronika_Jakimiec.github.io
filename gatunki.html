@@ -18,6 +18,11 @@
     <link rel="stylesheet" href="style.css" />
     <script src="js/site.js" defer></script>
     <script src="js/gatunki-przewodnik.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script src="js/liczebnosc-gatunkow.js" defer></script>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
@@ -56,7 +61,9 @@
         </button>
         <ul class="menu" id="menu-list">
           <li><a href="index.html">Strona główna</a></li>
-          <li><a href="gatunki.html" aria-current="page">Zagrożone gatunki</a></li>
+          <li>
+            <a href="gatunki.html" aria-current="page">Zagrożone gatunki</a>
+          </li>
           <li><a href="mapa.html">Mapa siedlisk</a></li>
           <li><a href="ochrona.html">Jak je chronić?</a></li>
           <li><a href="zrodla.html">Źródła</a></li>
@@ -74,11 +81,30 @@
         każdego gatunku.
       </p>
 
-      <section class="section-box galeria-sekcja" aria-labelledby="galeria-title">
+      <section class="section-box" aria-labelledby="spis-gatunkow-title">
+        <h2 id="spis-gatunkow-title">Szybki spis gatunków</h2>
+        <p>
+          Spis gatunków opisywanych na stronie. Skrót w nawiasie oznacza
+          kategorię zagrożenia.
+        </p>
+        <div class="lista-gatunkow" id="lista">
+          <ul id="pelna-lista-gatunkow"></ul>
+        </div>
+        <div class="przyciski">
+          <button id="dol" type="button">Przewiń na sam dół listy</button>
+          <button id="gora" type="button">Przewiń na samą górę listy</button>
+        </div>
+      </section>
+
+      <section
+        class="section-box galeria-sekcja"
+        aria-labelledby="galeria-title"
+      >
         <h2 id="galeria-title">Galeria wybranych zwierząt</h2>
         <p>
-          Galeria przesuwa się powoli. Przewijanie przyciskami, dotykiem lub
-          touchpadem wstrzyma ją na chwilę. Możesz też zatrzymać ją przyciskiem
+          Galeria przesuwa się powoli i płynnie, a po dojściu do końca zmienia
+          kierunek. Przewijanie przyciskami, dotykiem lub touchpadem wstrzyma ją
+          na chwilę. Możesz też zatrzymać ją przyciskiem
           „Pauza”. Kliknij zdjęcie, aby je powiększyć; kliknij dowolne miejsce,
           albo naciśnij Escape, aby je zamknąć.
         </p>
@@ -326,24 +352,100 @@
         </p>
       </section>
 
-      <section class="section-box">
-        <h2>Zestawienie gatunków wymienionych na stronie</h2>
+      <section
+        class="section-box liczebnosc-sekcja"
+        aria-labelledby="liczebnosc-title"
+      >
+        <h2 id="liczebnosc-title">Porównaj liczebność gatunków</h2>
         <p>
-          To zestawienie ma charakter przykładowy i nie jest pełnym wykazem
-          monitorowanych gatunków. Kategorie w zestawieniu i grupach powyżej
-          pochodzą z tych samych danych co przewodnik. Więcej informacji o
-          wykorzystanych materiałach znajduje się na stronie
-          <a href="zrodla.html">Źródła</a>.
+          Zaznacz gatunki, aby zestawić ich szacowaną liczebność i zobaczyć
+          różnice między podanymi wartościami. Możesz filtrować wybór według
+          grupy i kategorii. Jednostki nie zawsze są takie same, dlatego
+          porównanie ma charakter orientacyjny. Dla podanego zakresu wykres
+          pokazuje jego środek.
         </p>
-
-        <div class="lista-gatunkow" id="lista">
-          <ul id="pelna-lista-gatunkow"></ul>
+        <div class="liczebnosc-filtry" aria-label="Filtrowanie wykresu">
+          <label>
+            Grupa zwierząt
+            <select id="liczebnosc-grupa">
+              <option value="">Wszystkie grupy</option>
+              <option value="ssak">Ssaki</option>
+              <option value="ptak">Ptaki</option>
+              <option value="gad">Gady</option>
+              <option value="ryba">Ryby</option>
+            </select>
+          </label>
+          <label>
+            Kategoria
+            <select id="liczebnosc-kategoria">
+              <option value="">Wszystkie kategorie</option>
+              <option value="CR">CR — skrajnie zagrożone</option>
+              <option value="EN">EN — silnie zagrożone</option>
+              <option value="VU">VU — narażone</option>
+              <option value="NT">NT — bliskie zagrożenia</option>
+            </select>
+          </label>
         </div>
-
-        <div class="przyciski">
-          <button id="dol" type="button">Przewiń na sam dół listy</button>
-          <button id="gora" type="button">Przewiń na samą górę listy</button>
+        <fieldset class="liczebnosc-wybor">
+          <legend>Gatunki do porównania</legend>
+          <div class="liczebnosc-przyciski">
+            <button id="liczebnosc-zaznacz-wszystkie" type="button">
+              Zaznacz wszystkie widoczne
+            </button>
+            <button id="liczebnosc-odznacz-wszystkie" type="button">
+              Odznacz wszystkie
+            </button>
+          </div>
+          <details class="liczebnosc-dropdown">
+            <summary>Wybierz konkretne gatunki</summary>
+            <div
+              class="liczebnosc-lista"
+              id="liczebnosc-lista"
+              aria-describedby="liczebnosc-status"
+            ></div>
+          </details>
+        </fieldset>
+        <p
+          class="liczebnosc-status"
+          id="liczebnosc-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="liczebnosc-wykres">
+          <canvas
+            id="liczebnosc-wykres"
+            role="img"
+            aria-label="Wykres szacowanej liczebności wybranych gatunków"
+          >
+            Wykres liczebności wybranych gatunków.
+          </canvas>
         </div>
+        <div class="liczebnosc-tabela-wrap">
+          <label class="liczebnosc-tabela-sortowanie">
+            Sortuj wartości
+            <select id="liczebnosc-sortowanie">
+              <option value="domyslnie">Kolejność domyślna</option>
+              <option value="rosnaco">Od najmniejszej do największej</option>
+              <option value="malejaco">Od największej do najmniejszej</option>
+            </select>
+          </label>
+          <table class="liczebnosc-tabela">
+            <caption>
+              Zestawienie danych widocznych na wykresie
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Gatunek</th>
+                <th scope="col">Szacunek</th>
+              </tr>
+            </thead>
+            <tbody id="liczebnosc-tabela"></tbody>
+          </table>
+        </div>
+        <p class="liczebnosc-tabela-uwaga">
+          * Dla tych gatunków nie ma jednoznacznych, rzetelnych źródeł
+          liczebności, dlatego podane wartości zostały określone szacunkowo.
+        </p>
       </section>
 
       <section
@@ -464,7 +566,10 @@
       </div>
 
       <div class="copyright">
-        <p><span id="current-year">2026</span> Czerwona lista gatunków zagrożonych w Polsce</p>
+        <p>
+          <span id="current-year">2026</span> Czerwona lista gatunków
+          zagrożonych w Polsce
+        </p>
       </div>
     </footer>
     <script>
@@ -499,10 +604,13 @@
       const preferujeOgraniczonyRuch = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       );
-      const czasMiedzyKartami = 5000;
+      const predkoscAutomatyczna = 24;
       const czasWznowienia = 6000;
-      let timerAutomatyczny;
       let timerWznowienia;
+      let klatkaAutomatyczna;
+      let poprzedniCzas;
+      let pozycjaAutomatyczna = 0;
+      let kierunekAutomatyczny = 1;
       let pauzaReczna = false;
       let wskaznikWcisniety = false;
       let przyciskOtwierajacy;
@@ -519,9 +627,8 @@
         const karta = galeria.querySelector("figure");
         const odstep = parseFloat(getComputedStyle(galeria).gap) || 0;
         const przesuniecie = karta.getBoundingClientRect().width + odstep;
-        const zachowanie = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches
+        const zachowanie = window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
           ? "auto"
           : "smooth";
 
@@ -532,11 +639,13 @@
       };
 
       const wyczyscTimery = () => {
-        window.clearTimeout(timerAutomatyczny);
         window.clearTimeout(timerWznowienia);
+        window.cancelAnimationFrame(klatkaAutomatyczna);
+        klatkaAutomatyczna = undefined;
+        poprzedniCzas = undefined;
       };
 
-      const przewinAutomatycznie = () => {
+      const przewinAutomatycznie = (czas) => {
         if (
           pauzaReczna ||
           preferujeOgraniczonyRuch.matches ||
@@ -547,22 +656,33 @@
           return;
         }
 
+        if (poprzedniCzas === undefined) {
+          poprzedniCzas = czas;
+        }
+        const uplynelo = Math.min(czas - poprzedniCzas, 50);
+        poprzedniCzas = czas;
         const maksymalnePrzewiniecie =
           galeria.scrollWidth - galeria.clientWidth;
 
         if (maksymalnePrzewiniecie > 5) {
-          if (galeria.scrollLeft >= maksymalnePrzewiniecie - 5) {
-            galeria.scrollTo({ left: 0, behavior: "smooth" });
-          } else {
-            przewinGalerie(1);
+          pozycjaAutomatyczna +=
+            kierunekAutomatyczny * (predkoscAutomatyczna * uplynelo) / 1000;
+          if (pozycjaAutomatyczna >= maksymalnePrzewiniecie) {
+            pozycjaAutomatyczna = maksymalnePrzewiniecie;
+            kierunekAutomatyczny = -1;
+          } else if (pozycjaAutomatyczna <= 0) {
+            pozycjaAutomatyczna = 0;
+            kierunekAutomatyczny = 1;
           }
+          galeria.scrollLeft = pozycjaAutomatyczna;
         }
 
-        zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
+        klatkaAutomatyczna = window.requestAnimationFrame(
+          przewinAutomatycznie,
+        );
       };
 
-      const zaplanujAutomatycznePrzewijanie = (opoznienie) => {
-        window.clearTimeout(timerAutomatyczny);
+      const zaplanujAutomatycznePrzewijanie = () => {
         if (
           pauzaReczna ||
           preferujeOgraniczonyRuch.matches ||
@@ -573,22 +693,24 @@
           return;
         }
 
-        timerAutomatyczny = window.setTimeout(
+        pozycjaAutomatyczna = galeria.scrollLeft;
+        poprzedniCzas = undefined;
+        galeria.classList.add("galeria-przewijanie-automatyczne");
+        klatkaAutomatyczna = window.requestAnimationFrame(
           przewinAutomatycznie,
-          opoznienie,
         );
       };
 
       const wznowPoBezczynnosci = () => {
-        window.clearTimeout(timerWznowienia);
-        window.clearTimeout(timerAutomatyczny);
+        wyczyscTimery();
         if (pauzaReczna || preferujeOgraniczonyRuch.matches) {
           return;
         }
 
-        timerWznowienia = window.setTimeout(() => {
-          przewinAutomatycznie();
-        }, czasWznowienia);
+        timerWznowienia = window.setTimeout(
+          zaplanujAutomatycznePrzewijanie,
+          czasWznowienia,
+        );
       };
 
       const zarejestrujAktywnosc = () => {
@@ -606,10 +728,7 @@
         const przycisk = document.createElement("button");
         przycisk.type = "button";
         przycisk.className = "galeria-rozwin";
-        przycisk.setAttribute(
-          "aria-label",
-          `Powiększ zdjęcie: ${obraz.alt}`,
-        );
+        przycisk.setAttribute("aria-label", `Powiększ zdjęcie: ${obraz.alt}`);
         obraz.replaceWith(przycisk);
         przycisk.append(obraz);
         przycisk.addEventListener("click", () => {
@@ -705,8 +824,9 @@
         aktualizujPrzyciskAuto();
         if (preferujeOgraniczonyRuch.matches) {
           wyczyscTimery();
+          galeria.classList.remove("galeria-przewijanie-automatyczne");
         } else {
-          zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
+          zaplanujAutomatycznePrzewijanie();
         }
       });
       galeria.addEventListener("scroll", aktualizujPrzyciskiGalerii, {
@@ -715,7 +835,7 @@
       window.addEventListener("resize", aktualizujPrzyciskiGalerii);
       aktualizujPrzyciskAuto();
       aktualizujPrzyciskiGalerii();
-      zaplanujAutomatycznePrzewijanie(czasMiedzyKartami);
+      zaplanujAutomatycznePrzewijanie();
     </script>
   </body>
 </html>
