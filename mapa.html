@@ -100,44 +100,50 @@
             class="mapa-lista"
             aria-label="Gatunki do wyboru"
           ></ul>
-          <fieldset class="mapa-legenda">
-            <legend>Filtruj typy siedlisk</legend>
-            <label>
-              <input type="checkbox" data-typ-siedliska="mokradla" checked />
-              <i class="legenda-kolor legenda-mokradla" aria-hidden="true"></i>
-              Mokradła
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="lasy" checked />
-              <i class="legenda-kolor legenda-lasy" aria-hidden="true"></i>
-              Lasy
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="gory" checked />
-              <i class="legenda-kolor legenda-gory" aria-hidden="true"></i>
-              Góry
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="wybrzeze" checked />
-              <i class="legenda-kolor legenda-wybrzeze" aria-hidden="true"></i>
-              Wybrzeże
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="rolnicze" checked />
-              <i class="legenda-kolor legenda-rolnicze" aria-hidden="true"></i>
-              Krajobraz rolniczy
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="skaly" checked />
-              <i class="legenda-kolor legenda-skaly" aria-hidden="true"></i>
-              Tereny otwarte i skaliste
-            </label>
-            <label>
-              <input type="checkbox" data-typ-siedliska="rzeki" checked />
-              <i class="legenda-kolor legenda-rzeki" aria-hidden="true"></i>
-              Rzeki i doliny
-            </label>
-          </fieldset>
+          <details class="mapa-filtry-siedlisk">
+            <summary>
+              <span>Filtruj typy siedlisk</span>
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </summary>
+            <fieldset class="mapa-legenda">
+              <legend>Typy siedlisk</legend>
+              <label>
+                <input type="checkbox" data-typ-siedliska="mokradla" checked />
+                <i class="legenda-kolor legenda-mokradla" aria-hidden="true"></i>
+                Mokradła
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="lasy" checked />
+                <i class="legenda-kolor legenda-lasy" aria-hidden="true"></i>
+                Lasy
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="gory" checked />
+                <i class="legenda-kolor legenda-gory" aria-hidden="true"></i>
+                Góry
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="wybrzeze" checked />
+                <i class="legenda-kolor legenda-wybrzeze" aria-hidden="true"></i>
+                Wybrzeże
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="rolnicze" checked />
+                <i class="legenda-kolor legenda-rolnicze" aria-hidden="true"></i>
+                Krajobraz rolniczy
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="skaly" checked />
+                <i class="legenda-kolor legenda-skaly" aria-hidden="true"></i>
+                Tereny otwarte i skaliste
+              </label>
+              <label>
+                <input type="checkbox" data-typ-siedliska="rzeki" checked />
+                <i class="legenda-kolor legenda-rzeki" aria-hidden="true"></i>
+                Rzeki i doliny
+              </label>
+            </fieldset>
+          </details>
         </aside>
 
         <div
